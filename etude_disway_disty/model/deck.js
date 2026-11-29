@@ -26,7 +26,9 @@ const STEPS = ['Stratégie', 'Cibles', 'Évaluation', 'Structuration', 'Closing'
 let N = 0;
 let CUR = -1, OBJ = 0;
 const A_ = k => { CUR = k; };
-function wrap(s) { for (const m of ['addShape', 'addText', 'addImage', 'addChart']) { const o = s[m].bind(s); s[m] = (a, b, c) => { const opt = m === 'addChart' ? c : (m === 'addImage' ? a : b); if (CUR >= 0 && opt) opt.objectName = `a${CUR}_${++OBJ}`; return o(a, b, c); }; } return s; }
+const SCRIPT = require('./script.js');
+const dur = t => { const w = t.split(/\s+/).length; return Math.max(5, Math.round(w / 2.45 / 5) * 5); };
+function wrap(s) { const on = s.addNotes.bind(s); s.addNotes = () => { const e = SCRIPT[N - 1]; if (!e) return on(''); const sec = dur(e.text); return on(`[${e.who === 'A' ? 'Personne A' : 'Personne B'} · ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}] ${e.text}` + (e.justif.length ? `\n\nSi on vous interroge :\n- ${e.justif.join('\n- ')}` : '')); }; for (const m of ['addShape', 'addText', 'addImage', 'addChart']) { const o = s[m].bind(s); s[m] = (a, b, c) => { const opt = m === 'addChart' ? c : (m === 'addImage' ? a : b); if (CUR >= 0 && opt) opt.objectName = `a${CUR}_${++OBJ}`; return o(a, b, c); }; } return s; }
 const txt = (s, t, o) => s.addText(t, { isTextBox: true, margin: 0, fontFace: F, color: INK, valign: 'top', ...o });
 function logo(s, dark, x, y, h) { s.addImage({ path: A(dark ? 'logo_white.png' : 'logo_dark.png'), x, y, w: h * LOGO_W.w / LOGO_W.h, h }); }
 function tracker(s, idx) {
@@ -63,20 +65,19 @@ async function divider(num, title, sub, Comp, notes) {
 const CH = { catAxisLabelColor: MUTED, valAxisLabelColor: MUTED, catAxisLabelFontFace: F, valAxisLabelFontFace: F, dataLabelFontFace: F, catAxisLabelFontSize: 11, dataLabelFontSize: 11, valGridLine: { style: 'none' }, catGridLine: { style: 'none' }, catAxisLineShow: false, valAxisHidden: true, dataLabelColor: INK };
 
 (async () => {
-// ===== 01 COUVERTURE (fond blanc, losanges aux couleurs des deux logos) =====
-{ const s = (CUR = -1, wrap(pres.addSlide())); N++; s.background = { color: WHITE };
-  const dia = (cx, cy, d, color, o = {}) => s.addShape(pres.shapes.RECTANGLE, { x: cx - d / 2, y: cy - d / 2, w: d, h: d, rotate: 45, fill: o.outline ? { color: WHITE, transparency: 100 } : { color, transparency: o.t || 0 }, line: o.outline ? { color, width: 2.5 } : { color, transparency: o.t || 0 } });
-  A_(0);
-  dia(11.2, 2.0, 3.3, NAVY); dia(9.1, 4.6, 2.6, RED); dia(12.6, 5.6, 2.8, 'E9EEF5');
-  dia(11.0, 6.9, 1.6, BLUE); dia(8.3, 1.1, 1.2, 'E9EEF5'); dia(13.2, 0.2, 1.4, BLUE, { outline: true }); dia(7.6, 6.6, 1.0, NAVY, { outline: true });
+// ===== 01 COUVERTURE (fond sombre, cartouche blanc pour les logos) =====
+{ const s = dark();
+  const dia = (cx, cy, d, color, ol) => s.addShape(pres.shapes.RECTANGLE, { x: cx - d / 2, y: cy - d / 2, w: d, h: d, rotate: 45, fill: ol ? { color: NAVY, transparency: 100 } : { color }, line: { color, width: 2.5 } });
+  A_(0); dia(11.0, 2.2, 2.9, RED, 0); dia(12.55, 4.75, 2.2, BLUE, 1); dia(10.0, 5.6, 1.4, WHITE, 1); dia(12.9, 0.6, 1.1, WHITE, 1);
   A_(1);
-  logo(s, false, 0.8, 0.75, 0.62);
-  txt(s, '×', { x: 3.15, y: 0.55, w: 0.7, h: 0.9, fontSize: 34, color: MUTED, align: 'center', valign: 'middle' });
-  s.addImage({ path: A('disty_color.png'), x: 4.0, y: 0.62, w: 2.35, h: 2.35 * 119 / 319 });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.8, y: 0.85, w: 6.3, h: 1.55, rectRadius: 0.12, fill: { color: WHITE }, line: { color: WHITE }, shadow: { type: 'outer', color: '000000', opacity: 0.35, blur: 12, offset: 3, angle: 90 } });
+  logo(s, false, 1.15, 1.25, 0.72);
+  txt(s, '×', { x: 3.75, y: 1.08, w: 0.6, h: 1.1, fontSize: 32, color: MUTED, align: 'center', valign: 'middle' });
+  s.addImage({ path: A('disty_color.png'), x: 4.5, y: 1.13, w: 2.3, h: 2.3 * 119 / 319 });
   A_(2);
-  txt(s, [{ text: 'CROÎTRE SEUL,', options: { breakLine: true } }, { text: 'ACHETER OU', options: { breakLine: true } }, { text: 'FUSIONNER ?', options: { color: RED } }], { x: 0.8, y: 2.35, w: 7.2, h: 3.6, fontSize: 58, bold: true, color: NAVY, valign: 'middle', lineSpacingMultiple: 0.95 });
-  [BLUE, RED, NAVY].forEach((c, i) => s.addShape(i === 1 ? pres.shapes.RECTANGLE : pres.shapes.OVAL, { x: 0.85 + i * 0.32, y: 6.3, w: 0.18, h: 0.18, fill: { color: c }, line: { color: c } }));
-  s.addNotes('[0:25] Bonjour à tous. Nous jouons le rôle d’un cabinet de conseil mandaté par Disway, le premier distributeur informatique du Maroc. Sa question : faut-il grandir seul, racheter son principal concurrent, Disty Technologies, ou fusionner avec lui ? La réponse n’est pas celle qu’on attend.'); }
+  txt(s, [{ text: 'CROÎTRE SEUL,', options: { breakLine: true } }, { text: 'ACHETER OU', options: { breakLine: true } }, { text: 'FUSIONNER ?', options: { color: RED } }], { x: 0.8, y: 2.85, w: 8.0, h: 3.5, fontSize: 60, bold: true, color: WHITE, valign: 'middle', lineSpacingMultiple: 0.95 });
+  [BLUE, RED, WHITE].forEach((c, i) => s.addShape(i === 1 ? pres.shapes.RECTANGLE : pres.shapes.OVAL, { x: 0.85 + i * 0.32, y: 6.6, w: 0.18, h: 0.18, fill: { color: c }, line: { color: c } }));
+  s.addNotes(''); }
 
 // ===== 02 SOMMAIRE (grille d'icônes) =====
 { const s = (CUR = -1, wrap(pres.addSlide())); N++; s.background = { color: BG };
