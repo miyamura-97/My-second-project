@@ -34,20 +34,19 @@ function logo(s, dark, x, y, h) { s.addImage({ path: A(dark ? 'logo_white.png' :
 function tracker(s, idx) {
   const w = 1.0, g = 0.06, x0 = 13.333 - 0.55 - STEPS.length * (w + g) + g;
   STEPS.forEach((t, i) => { const on = i === idx;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x0 + i * (w + g), y: 0.36, w, h: 0.3, rectRadius: 0.15, fill: { color: on ? RED : 'E6EBF2' }, line: { color: on ? RED : 'E6EBF2' } });
-    txt(s, t, { x: x0 + i * (w + g), y: 0.36, w, h: 0.3, fontSize: 9, bold: on, color: on ? WHITE : MUTED, align: 'center', valign: 'middle' }); });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x0 + i * (w + g), y: 0.36, w, h: 0.3, rectRadius: 0.15, fill: { color: on ? RED : '1A3566' }, line: { color: on ? RED : '1A3566' } });
+    txt(s, t, { x: x0 + i * (w + g), y: 0.36, w, h: 0.3, fontSize: 9, bold: on, color: on ? WHITE : SOFT, align: 'center', valign: 'middle' }); });
 }
 function content({ kicker, title, step, src }) {
-  const s = (CUR = -1, wrap(pres.addSlide())); N++; s.background = { color: BG };
-  s.addImage({ path: A('circuit_light.png'), x: 7.6, y: 0, w: 5.733, h: 5.733 });
+  const s = (CUR = -1, wrap(pres.addSlide())); N++; s.background = { path: A('circuit.png') };
   if (step !== undefined) tracker(s, step);
   s.addShape(pres.shapes.OVAL, { x: 0.6, y: 0.43, w: 0.16, h: 0.16, fill: { color: BLUE }, line: { color: BLUE } });
   s.addShape(pres.shapes.RECTANGLE, { x: 0.84, y: 0.43, w: 0.16, h: 0.16, fill: { color: RED }, line: { color: RED } });
-  s.addShape(pres.shapes.OVAL, { x: 1.08, y: 0.43, w: 0.16, h: 0.16, fill: { color: NAVY }, line: { color: NAVY } });
+  s.addShape(pres.shapes.OVAL, { x: 1.08, y: 0.43, w: 0.16, h: 0.16, fill: { color: WHITE }, line: { color: WHITE } });
   txt(s, kicker.toUpperCase(), { x: 1.38, y: 0.34, w: 5.6, h: 0.34, fontSize: 11, bold: true, color: BLUE, charSpacing: 3, valign: 'middle' });
-  txt(s, title, { x: 0.6, y: 0.76, w: 12.1, h: 0.85, fontSize: 29, bold: true, color: NAVY, valign: 'middle' });
-  logo(s, false, 0.6, 7.0, 0.27);
-  txt(s, String(N).padStart(2, '0'), { x: 12.25, y: 7.0, w: 0.55, h: 0.3, fontSize: 10, bold: true, color: MUTED, align: 'right', valign: 'middle' });
+  txt(s, title, { x: 0.6, y: 0.76, w: 12.1, h: 0.85, fontSize: 29, bold: true, color: WHITE, valign: 'middle' });
+  logo(s, true, 0.6, 6.98, 0.3);
+  txt(s, String(N).padStart(2, '0'), { x: 12.25, y: 7.0, w: 0.55, h: 0.3, fontSize: 10, bold: true, color: SOFT, align: 'right', valign: 'middle' });
   return s;
 }
 function dark() { const s = (CUR = -1, wrap(pres.addSlide())); N++; s.background = { path: A('circuit.png') }; return s; }
@@ -65,26 +64,23 @@ async function divider(num, title, sub, Comp, notes) {
 const CH = { catAxisLabelColor: MUTED, valAxisLabelColor: MUTED, catAxisLabelFontFace: F, valAxisLabelFontFace: F, dataLabelFontFace: F, catAxisLabelFontSize: 11, dataLabelFontSize: 11, valGridLine: { style: 'none' }, catGridLine: { style: 'none' }, catAxisLineShow: false, valAxisHidden: true, dataLabelColor: INK };
 
 (async () => {
-// ===== 01 COUVERTURE (fond sombre, cartouche blanc pour les logos) =====
+// ===== 01 COUVERTURE (tout sombre, grands logos) =====
 { const s = dark();
   const dia = (cx, cy, d, color, ol) => s.addShape(pres.shapes.RECTANGLE, { x: cx - d / 2, y: cy - d / 2, w: d, h: d, rotate: 45, fill: ol ? { color: NAVY, transparency: 100 } : { color }, line: { color, width: 2.5 } });
-  A_(0); dia(11.0, 2.2, 2.9, RED, 0); dia(12.55, 4.75, 2.2, BLUE, 1); dia(10.0, 5.6, 1.4, WHITE, 1); dia(12.9, 0.6, 1.1, WHITE, 1);
+  A_(0); dia(11.4, 3.3, 2.6, RED, 0); dia(12.75, 5.65, 1.9, BLUE, 1); dia(10.2, 6.3, 1.2, WHITE, 1);
   A_(1);
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.8, y: 0.85, w: 6.3, h: 1.55, rectRadius: 0.12, fill: { color: WHITE }, line: { color: WHITE }, shadow: { type: 'outer', color: '000000', opacity: 0.35, blur: 12, offset: 3, angle: 90 } });
-  logo(s, false, 1.15, 1.25, 0.72);
-  txt(s, '×', { x: 3.75, y: 1.08, w: 0.6, h: 1.1, fontSize: 32, color: MUTED, align: 'center', valign: 'middle' });
-  s.addImage({ path: A('disty_color.png'), x: 4.5, y: 1.13, w: 2.3, h: 2.3 * 119 / 319 });
+  logo(s, true, 0.8, 0.75, 1.15);
+  txt(s, '×', { x: 5.05, y: 0.62, w: 0.9, h: 1.4, fontSize: 48, color: SOFT, align: 'center', valign: 'middle' });
+  s.addImage({ path: A('disty_white.png'), x: 6.15, y: 0.72, w: 3.6, h: 3.6 * 119 / 319 });
   A_(2);
-  txt(s, [{ text: 'CROÎTRE SEUL,', options: { breakLine: true } }, { text: 'ACHETER OU', options: { breakLine: true } }, { text: 'FUSIONNER ?', options: { color: RED } }], { x: 0.8, y: 2.85, w: 8.0, h: 3.5, fontSize: 60, bold: true, color: WHITE, valign: 'middle', lineSpacingMultiple: 0.95 });
+  txt(s, [{ text: 'CROÎTRE SEUL,', options: { breakLine: true } }, { text: 'ACHETER OU', options: { breakLine: true } }, { text: 'FUSIONNER ?', options: { color: RED } }], { x: 0.8, y: 2.6, w: 8.6, h: 3.7, fontSize: 62, bold: true, color: WHITE, valign: 'middle', lineSpacingMultiple: 0.95 });
   [BLUE, RED, WHITE].forEach((c, i) => s.addShape(i === 1 ? pres.shapes.RECTANGLE : pres.shapes.OVAL, { x: 0.85 + i * 0.32, y: 6.6, w: 0.18, h: 0.18, fill: { color: c }, line: { color: c } }));
   s.addNotes(''); }
 
 // ===== 02 SOMMAIRE (grille d'icônes) =====
-{ const s = (CUR = -1, wrap(pres.addSlide())); N++; s.background = { color: BG };
-  s.addImage({ path: A('circuit_light.png'), x: 7.6, y: 0, w: 5.733, h: 5.733 });
-  s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 2.15, w: 13.333, h: 4.2, fill: { color: NAVY }, line: { color: NAVY } });
-  [BLUE, RED, NAVY].forEach((c, i) => s.addShape(i === 1 ? pres.shapes.RECTANGLE : pres.shapes.OVAL, { x: 0.6 + i * 0.24, y: 0.62, w: 0.16, h: 0.16, fill: { color: c }, line: { color: c } }));
-  txt(s, 'Sommaire', { x: 0.6, y: 0.9, w: 12, h: 0.9, fontSize: 40, bold: true, color: NAVY, valign: 'middle' });
+{ const s = (CUR = -1, wrap(pres.addSlide())); N++; s.background = { path: A('circuit.png') };
+  [BLUE, RED, WHITE].forEach((c, i) => s.addShape(i === 1 ? pres.shapes.RECTANGLE : pres.shapes.OVAL, { x: 0.6 + i * 0.24, y: 0.62, w: 0.16, h: 0.16, fill: { color: c }, line: { color: c } }));
+  txt(s, 'Sommaire', { x: 0.6, y: 0.9, w: 12, h: 0.9, fontSize: 40, bold: true, color: WHITE, valign: 'middle' });
   const items = [[FA.FaChessKnight, 'Planification stratégique', 'Diagnostic et objectifs'], [FA.FaBullseye, 'Recherche de cibles', 'Filtre et synergies'], [FA.FaCalculator, 'Évaluation', 'ANCC · VR · DCF · goodwill · multiples'], [FA.FaScaleBalanced, 'Structuration', 'Mode de paiement et parité'], [FA.FaHandshake, 'Approche et closing', 'DD, négociation, réglementation'], [FA.FaPuzzlePiece, 'Intégration', '100 jours, synergies, décision']];
   for (let i = 0; i < 6; i++) { const x = 0.6 + i * 2.05, y = 2.55; A_(i);
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 1.9, h: 3.4, rectRadius: 0.08, fill: { color: WHITE }, line: { color: WHITE }, shadow: SH() });
@@ -92,7 +88,7 @@ const CH = { catAxisLabelColor: MUTED, valAxisLabelColor: MUTED, catAxisLabelFon
     await badge(s, items[i][0], x + 0.55, y + 0.75, 0.8, i % 2 ? RED : NAVY2);
     txt(s, items[i][1], { x: x + 0.12, y: y + 1.75, w: 1.66, h: 0.7, fontSize: 14, bold: true, color: NAVY, align: 'center', valign: 'middle' });
     txt(s, items[i][2], { x: x + 0.12, y: y + 2.45, w: 1.66, h: 0.8, fontSize: 11, color: MUTED, align: 'center' }); }
-  CUR = -1; logo(s, false, 0.6, 7.0, 0.27); txt(s, '02', { x: 12.25, y: 7.0, w: 0.55, h: 0.3, fontSize: 10, bold: true, color: MUTED, align: 'right' });
+  CUR = -1; logo(s, true, 0.6, 6.98, 0.3); txt(s, '02', { x: 12.25, y: 7.0, w: 0.55, h: 0.3, fontSize: 10, bold: true, color: SOFT, align: 'right' });
   s.addNotes('[0:20] Notre démarche suit les six étapes d’une opération de fusion-acquisition : planification stratégique, recherche de cibles, évaluation, structuration, approche et closing, puis intégration. Le bandeau en haut de chaque diapositive indique où nous en sommes.'); }
 
 // ===== 03 SYNTHÈSE =====
@@ -115,9 +111,9 @@ await divider('01', 'Analyse\nstratégique', '', FA.FaChessKnight, '[0:05] Premi
   s.addChart(pres.charts.BAR, [{ name: 'Maroc', labels: ['2024', '2025'], values: [1601, 1579] }, { name: 'International', labels: ['2024', '2025'], values: [W.ca24 - 1601, W.ca25 - 1579] }],
     { x: 0.9, y: 2.0, w: 6.8, h: 4.7, barDir: 'col', barGrouping: 'stacked', chartColors: [NAVY, BLUE], showValue: true, dataLabelPosition: 'ctr', dataLabelFontSize: 16, dataLabelFontBold: true, showLegend: true, legendPos: 'b', legendFontSize: 14, legendFontFace: F, barGapWidthPct: 60, ...CH, catAxisLabelFontSize: 14, dataLabelColor: WHITE, dataLabelFormatCode: '0', showTitle: true, title: 'Chiffre d’affaires (MDH)', titleFontSize: 15, titleColor: NAVY, titleFontFace: F });
   A_(1); txt(s, '−1,4 %', { x: 8.5, y: 2.1, w: 4.2, h: 1.1, fontSize: 64, bold: true, color: RED });
-  txt(s, 'CA au Maroc en 2025 (−7 % au S1 2026)', { x: 8.5, y: 3.2, w: 4.2, h: 0.5, fontSize: 16 });
+  txt(s, 'CA au Maroc en 2025 (−7 % au S1 2026)', { x: 8.5, y: 3.2, w: 4.2, h: 0.5, fontSize: 16, color: WHITE });
   A_(2); txt(s, '+63 %', { x: 8.5, y: 4.25, w: 4.2, h: 1.1, fontSize: 64, bold: true, color: BLUE });
-  txt(s, 'CA à l’international en 2025', { x: 8.5, y: 5.35, w: 4.2, h: 0.5, fontSize: 16 });
+  txt(s, 'CA à l’international en 2025', { x: 8.5, y: 5.35, w: 4.2, h: 0.5, fontSize: 16, color: WHITE });
   s.addNotes('[0:35] Premier temps du processus : la planification stratégique. Disway a dépassé 2 milliards de chiffre d’affaires, mais toute la croissance vient de l’international. Au Maroc, son marché historique, l’activité recule : −1,4 % en 2025, puis −7 % au premier semestre 2026. C’est le problème à résoudre.'); }
 
 // ===== OBJECTIFS =====
@@ -143,7 +139,7 @@ await divider('01', 'Analyse\nstratégique', '', FA.FaChessKnight, '[0:05] Premi
 
 // ===== FILTRE =====
 { const s = content({ kicker: 'Étape 2 · Recherche de cibles', title: 'Quatre cibles étudiées, une seule passe le filtre', step: 1, src: 'Cibles : communiqués 2025 (Boursenews, Medias24) ; analyse du cabinet.' });
-  const fun = [['Même métier ?', 'Les éditeurs (S2M, M2M, Involys) sont écartés', 10.2, NAVY2], ['Pas de conflit de canal ?', 'Microdata, client des distributeurs, est écarté', 9.0, MID], ['Données vérifiables ?', 'La cible ouest-africaine (non cotée) est écartée', 7.8, BLUE]];
+  const fun = [['Même métier ?', 'Les éditeurs (S2M, M2M, Involys) sont écartés', 10.2, MID], ['Pas de conflit de canal ?', 'Microdata, client des distributeurs, est écarté', 9.0, '3C86C9'], ['Données vérifiables ?', 'La cible ouest-africaine (non cotée) est écartée', 7.8, BLUE]];
   fun.forEach(([t, d, w, c], i) => { const x = (13.333 - w) / 2, y = 2.0 + i * 1.2; A_(i);
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 1.05, rectRadius: 0.1, fill: { color: c }, line: { color: c } });
     txt(s, t, { x, y: y + 0.1, w, h: 0.45, fontSize: 20, bold: true, color: WHITE, align: 'center' });
@@ -168,7 +164,7 @@ await divider('01', 'Analyse\nstratégique', '', FA.FaChessKnight, '[0:05] Premi
 // ===== SYNERGIES =====
 { const s = content({ kicker: 'Étape 2 · Synergies', title: 'Ensemble : ≈ 6,5 MDH de gains par an, soit 64 MDH de valeur', step: 1, src: 'Synergies : hypothèses prudentes (H), régime de croisière, avant impôt. Valeur actualisée au CMPC de 9,50 %, coûts d’intégration et libération de BFR compris.' });
   const r4 = syn.rows[4];
-  const fam = [['Opérationnelles', 'achats + logistique', r4.achats + r4.logistique, NAVY2, FA.FaTruckFast], ['Organisationnelles', 'fonctions support', r4.structure, BLUE, FA.FaSitemap], ['Financières', 'coût du BFR', r4.financieres, MID, FA.FaPiggyBank], ['Commerciales', 'ventes Afrique − dyssynergies', r4.revenus + r4.dyssyn, RED, FA.FaStore]];
+  const fam = [['Opérationnelles', 'achats + logistique', r4.achats + r4.logistique, '5B8DEF', FA.FaTruckFast], ['Organisationnelles', 'fonctions support', r4.structure, BLUE, FA.FaSitemap], ['Financières', 'coût du BFR', r4.financieres, MID, FA.FaPiggyBank], ['Commerciales', 'ventes Afrique − dyssynergies', r4.revenus + r4.dyssyn, RED, FA.FaStore]];
   const cx = 6.67, cy = 4.35, Rr = 2.05;
   A_(0);
   for (let i = 0; i < 4; i++) {
@@ -176,14 +172,14 @@ await divider('01', 'Analyse\nstratégique', '', FA.FaChessKnight, '[0:05] Premi
     const ang = (i * 90 - 45) * Math.PI / 180, rr = Rr * 0.8;
     s.addImage({ data: await icon(fam[i][4]), x: cx + rr * Math.cos(ang) - 0.26, y: cy + rr * Math.sin(ang) - 0.26, w: 0.52, h: 0.52 });
   }
-  s.addShape(pres.shapes.OVAL, { x: cx - 1.15, y: cy - 1.15, w: 2.3, h: 2.3, fill: { color: BG }, line: { color: BG } });
+  s.addShape(pres.shapes.OVAL, { x: cx - 1.15, y: cy - 1.15, w: 2.3, h: 2.3, fill: { color: WHITE }, line: { color: WHITE } });
   txt(s, f(syn.total, 0) + ' MDH', { x: cx - 1.1, y: cy - 0.55, w: 2.2, h: 0.7, fontSize: 30, bold: true, color: NAVY, align: 'center', valign: 'middle' });
   txt(s, 'de valeur', { x: cx - 1.0, y: cy + 0.15, w: 2.0, h: 0.4, fontSize: 14, color: MUTED, align: 'center' });
   const pos = [[9.0, 2.35, 'left'], [9.0, 5.0, 'left'], [0.6, 5.0, 'right'], [0.6, 2.35, 'right']];
   fam.forEach(([t, d, v, c], i) => { const [x, y, al] = pos[i]; A_(1 + i);
     txt(s, (v >= 0 ? '+' : '') + f(v, 1) + ' MDH', { x, y, w: 3.7, h: 0.6, fontSize: 28, bold: true, color: c, align: al });
-    txt(s, t, { x, y: y + 0.6, w: 3.7, h: 0.4, fontSize: 17, bold: true, align: al });
-    txt(s, d, { x, y: y + 0.98, w: 3.7, h: 0.4, fontSize: 14, color: MUTED, align: al }); });
+    txt(s, t, { x, y: y + 0.6, w: 3.7, h: 0.4, fontSize: 17, bold: true, align: al, color: WHITE });
+    txt(s, d, { x, y: y + 0.98, w: 3.7, h: 0.4, fontSize: 14, color: SOFT, align: al }); });
   s.addNotes('[0:40] La roue présente les quatre familles de synergies. Les plus importantes sont opérationnelles : de meilleures conditions d’achat et une logistique commune. Les synergies commerciales sont presque nulles, car nous avons intégré le risque que des constructeurs refusent de dépendre d’un seul distributeur. Au total, environ 6,5 millions par an, soit 64 millions de valeur actualisée. C’est volontairement prudent.'); }
 
 await divider('02', 'Évaluation\nde la cible', '', FA.FaCalculator, '[0:05] Deuxième partie : l’évaluation de Disty.');
@@ -221,7 +217,7 @@ await divider('02', 'Évaluation\nde la cible', '', FA.FaCalculator, '[0:05] Deu
   const rows = dcf.rows;
   s.addChart(pres.charts.BAR, [{ name: 'Résultat d’exploitation après IS', labels: rows.map(r => String(r.annee)), values: rows.map(r => +r.nopat.toFixed(0)) }, { name: 'Free cash-flow', labels: rows.map(r => String(r.annee)), values: rows.map(r => +r.fcf.toFixed(0)) }],
     { x: 0.8, y: 2.0, w: 7.5, h: 4.7, barDir: 'col', barGrouping: 'clustered', chartColors: [SOFT, BLUE], showValue: true, dataLabelPosition: 'outEnd', dataLabelFormatCode: '0', dataLabelFontSize: 14, showLegend: true, legendPos: 'b', legendFontSize: 14, legendFontFace: F, barGapWidthPct: 45, ...CH, catAxisLabelFontSize: 14 });
-  A_(1); s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.8, y: 1.85, w: 3.93, h: 4.95, rectRadius: 0.1, fill: { color: NAVY }, line: { color: NAVY } });
+  A_(1); s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.8, y: 1.85, w: 3.93, h: 4.95, rectRadius: 0.1, fill: { color: NAVY2 }, line: { color: BLUE, width: 2 } });
   txt(s, 'Valeur de Disty', { x: 8.9, y: 2.4, w: 3.73, h: 0.5, fontSize: 18, color: SOFT, align: 'center' });
   txt(s, f(dcf.par_action, 0) + ' DH', { x: 8.9, y: 3.0, w: 3.73, h: 1.2, fontSize: 60, bold: true, color: WHITE, align: 'center', valign: 'middle' });
   txt(s, 'par action', { x: 8.9, y: 4.2, w: 3.73, h: 0.45, fontSize: 18, color: SOFT, align: 'center' });
@@ -232,7 +228,8 @@ await divider('03', 'Opération\n& décision', '', FA.FaHandshake, '[0:05] Trois
 
 // ===== CASH VS ACTIONS =====
 { const s = dark(); tracker(s, 3);
-  txt(s, 'ÉTAPE 4 · MODE DE PAIEMENT', { x: 0.6, y: 0.34, w: 5.6, h: 0.34, fontSize: 11, bold: true, color: BLUE, charSpacing: 3, valign: 'middle' });
+  [BLUE, RED, WHITE].forEach((c, i) => s.addShape(i === 1 ? pres.shapes.RECTANGLE : pres.shapes.OVAL, { x: 0.6 + i * 0.24, y: 0.43, w: 0.16, h: 0.16, fill: { color: c }, line: { color: c } }));
+  txt(s, 'ÉTAPE 4 · MODE DE PAIEMENT', { x: 1.38, y: 0.34, w: 5.6, h: 0.34, fontSize: 11, bold: true, color: BLUE, charSpacing: 3, valign: 'middle' });
   txt(s, 'Payer en cash détruit de la valeur. Payer en actions en crée.', { x: 0.6, y: 0.76, w: 12.1, h: 0.85, fontSize: 29, bold: true, color: WHITE, valign: 'middle' });
   const cols = [['RACHAT EN CASH À 400 DH', cr['Numéraire 400 DH'].gain, fin['Numéraire (bloc + OPA)'].levier, RED, FA.FaMoneyBillWave], ['FUSION EN ACTIONS · 10 : 19', cr['Échange (parité retenue)'].gain, fin["Échange d'actions (fusion)"].levier, BLUE, FA.FaArrowRightArrowLeft]];
   for (let i = 0; i < 2; i++) { const x = 0.7 + i * 6.15, c = cols[i][3]; A_(i);
@@ -252,11 +249,11 @@ await divider('03', 'Opération\n& décision', '', FA.FaHandshake, '[0:05] Trois
   const sq = 0.55, g = 0.12;
   A_(0); for (let i = 0; i < 19; i++) s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.9 + (i % 5) * (sq + g), y: 2.1 + Math.floor(i / 5) * (sq + g), w: sq, h: sq, rectRadius: 0.06, fill: { color: RED }, line: { color: RED } });
   txt(s, '19 actions Disty', { x: 0.9, y: 4.85, w: 3.4, h: 0.5, fontSize: 20, bold: true, color: RED });
-  txt(s, '× 232 DH', { x: 0.9, y: 5.35, w: 3.4, h: 0.4, fontSize: 16, color: MUTED });
+  txt(s, '× 232 DH', { x: 0.9, y: 5.35, w: 3.4, h: 0.4, fontSize: 16, color: SOFT });
   A_(1); s.addShape(pres.shapes.RIGHT_ARROW, { x: 4.65, y: 2.95, w: 1.4, h: 0.85, fill: { color: BLUE }, line: { color: BLUE } });
-  A_(2); for (let i = 0; i < 10; i++) s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.45 + (i % 5) * (sq + g), y: 2.75 + Math.floor(i / 5) * (sq + g), w: sq, h: sq, rectRadius: 0.06, fill: { color: NAVY }, line: { color: NAVY } });
-  txt(s, '10 actions Disway', { x: 6.45, y: 4.85, w: 3.4, h: 0.5, fontSize: 20, bold: true, color: NAVY });
-  txt(s, '× 441 DH', { x: 6.45, y: 5.35, w: 3.4, h: 0.4, fontSize: 16, color: MUTED });
+  A_(2); for (let i = 0; i < 10; i++) s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.45 + (i % 5) * (sq + g), y: 2.75 + Math.floor(i / 5) * (sq + g), w: sq, h: sq, rectRadius: 0.06, fill: { color: WHITE }, line: { color: WHITE } });
+  txt(s, '10 actions Disway', { x: 6.45, y: 4.85, w: 3.4, h: 0.5, fontSize: 20, bold: true, color: WHITE });
+  txt(s, '× 441 DH', { x: 6.45, y: 5.35, w: 3.4, h: 0.4, fontSize: 16, color: SOFT });
   A_(3); card(s, 10.15, 2.1, 2.58, 3.7);
   txt(s, f(par.n_new, 0), { x: 10.2, y: 2.55, w: 2.48, h: 0.7, fontSize: 28, bold: true, color: NAVY, align: 'center' });
   txt(s, 'actions nouvelles', { x: 10.2, y: 3.2, w: 2.48, h: 0.4, fontSize: 14, color: MUTED, align: 'center' });
@@ -278,9 +275,9 @@ await divider('03', 'Opération\n& décision', '', FA.FaHandshake, '[0:05] Trois
   const tl = [[FA.FaHandshake, 'Déc. – janv.', 'Approche, NDA, lettre d’intention'], [FA.FaMagnifyingGlass, 'Févr. – mars', 'Due diligence'], [FA.FaGavel, 'Mars – juil.', 'Conseil de la Concurrence et AMMC'], [FA.FaFileSignature, 'Juil. – août', 'AGE et closing'], [FA.FaRocket, 'Sept. – déc.', 'Intégration (100 jours)']];
   A_(0); s.addShape(pres.shapes.LINE, { x: 1.4, y: 3.25, w: 10.6, h: 0, line: { color: SOFT, width: 3 } });
   for (let i = 0; i < 5; i++) { const x = 0.6 + i * 2.45; A_(1 + i);
-    await badge(s, tl[i][0], x + 0.55, 2.7, 1.1, i === 2 ? RED : (i === 4 ? BLUE : NAVY2));
-    txt(s, tl[i][1], { x, y: 4.0, w: 2.2, h: 0.45, fontSize: 18, bold: true, color: NAVY, align: 'center' });
-    txt(s, tl[i][2], { x, y: 4.5, w: 2.2, h: 0.9, fontSize: 15, align: 'center' }); }
+    await badge(s, tl[i][0], x + 0.55, 2.7, 1.1, i === 2 ? RED : (i === 4 ? BLUE : MID));
+    txt(s, tl[i][1], { x, y: 4.0, w: 2.2, h: 0.45, fontSize: 18, bold: true, color: WHITE, align: 'center' });
+    txt(s, tl[i][2], { x, y: 4.5, w: 2.2, h: 0.9, fontSize: 15, color: SOFT, align: 'center' }); }
   s.addNotes('[0:35] Nous recommandons une approche amicale, car la valeur de Disty repose sur son fondateur et ses équipes. On signe d’abord un accord de confidentialité et une lettre d’intention, puis on mène la due diligence. L’étape critique, en rouge, est le Conseil de la Concurrence : jusqu’à cinq mois. Closing visé à l’été 2027.'); }
 
 // ===== CONDITIONS =====
@@ -297,7 +294,7 @@ await divider('03', 'Opération\n& décision', '', FA.FaHandshake, '[0:05] Trois
 { const s = content({ kicker: 'Étape 6 · Intégration', title: 'Intégrer les coulisses, garder deux vitrines', step: 5, src: 'Indicateurs de suivi des synergies (H) : synergies ≥ 5 MDH/an, CA de Disty conservé ≥ 97 %, dette nette / EBITDA < 2,5x.' });
   const colsI = [[FA.FaGears, 'Back-office commun', ['Logistique', 'Systèmes d’information', 'Trésorerie', 'Achats non stratégiques'], NAVY], [FA.FaStore, 'Front-office distinct', ['Marque Disty conservée', 'Équipes commerciales', 'Relations constructeurs', 'Réseau de revendeurs'], RED]];
   for (let i = 0; i < 2; i++) { const x = 0.6 + i * 6.15, c = colsI[i][3]; A_(i);
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.95, w: 5.95, h: 4.4, rectRadius: 0.1, fill: { color: c }, line: { color: c } });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.95, w: 5.95, h: 4.4, rectRadius: 0.1, fill: { color: i ? c : NAVY2 }, line: { color: i ? c : BLUE, width: 2 } });
     await badge(s, colsI[i][0], x + 0.4, 2.3, 0.95, i ? NAVY : BLUE);
     txt(s, colsI[i][1], { x: x + 1.55, y: 2.45, w: 4.2, h: 0.65, fontSize: 24, bold: true, color: WHITE, valign: 'middle' });
     txt(s, colsI[i][2].map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < 3 } })), { x: x + 0.5, y: 3.6, w: 5.1, h: 2.5, fontSize: 19, color: WHITE, paraSpaceAfter: 8 }); }
