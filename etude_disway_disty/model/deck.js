@@ -28,7 +28,7 @@ const A_ = k => { CUR = k; };
 const dur = t => Math.max(5, Math.round(t.split(/\s+/).length / 2.45 / 5) * 5);
 function wrap(s) {
   for (const m of ['addShape', 'addText', 'addImage', 'addChart']) { const o = s[m].bind(s); s[m] = (a, b, c) => { const opt = m === 'addChart' ? c : (m === 'addImage' ? a : b); if (CUR >= 0 && opt) opt.objectName = `a${CUR}_${++OBJ}`; return o(a, b, c); }; }
-  const e = SCRIPT[N]; if (e) { const sec = dur(e.text); s.addNotes(`[${e.who === 'A' ? 'Personne A' : 'Personne B'} · ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}] ${e.text}` + (e.justif.length ? `\n\nSi on vous interroge :\n- ${e.justif.join('\n- ')}` : '')); }
+  const e = SCRIPT[N]; if (e) { const sec = dur(e.text); s.addNotes(`[${e.who === 'A' ? 'Personne A' : 'Personne B'} · ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}] ${e.text}` + (e.justif.length ? `\n\nSi le prof demande :\n- ${e.justif.join('\n- ')}` : '')); }
   return s;
 }
 const newSlide = () => { CUR = -1; const s = wrap(pres.addSlide()); N++; return s; };
