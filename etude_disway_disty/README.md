@@ -6,7 +6,7 @@
 | `Presentation_Disway_Disty.pptx` | 12 diapositives, ~9 min 30, notes orales minutées |
 | `model/model.py` | Données sourcées + hypothèses (H) + tous les calculs → `model/results.json` |
 | `model/charts.py` | Graphiques du rapport |
-| `model/report.js`, `model/deck.js` | Génération du Word et du PowerPoint à partir de `results.json` |
+| `model/report.js`, `model/deck.js` | Génération du Word et du PowerPoint (design premium, icônes) à partir de `results.json` |
 
 Régénérer : `cd model && python3 model.py && python3 charts.py && node report.js && node deck.js`
-(modules npm `docx` et `pptxgenjs` requis).
+(modules npm `docx`, `pptxgenjs`, `react`, `react-dom`, `react-icons`, `sharp` ; définir `NODE_MODULES_DIR` si besoin).
