@@ -204,6 +204,17 @@ await divider(2);
     r.forEach((t, j) => txt(s, t, { x: xs[j], y, w: ws[j], h: 0.45, fontSize: j === 2 && t.length < 3 ? 18 : 14, bold: j === 0 || i === 2 || j === 2, color: j === 2 ? (t === '✓' ? GREEN : (t === '✗' ? RED : GREY)) : INK, align: j === 1 || j === 2 ? 'center' : 'left', valign: 'middle' })); });
   await why(s, 'Disway veut le contrôle : elle achète des flux futurs. Nous ne prenons pas la méthode la plus haute : le DCF donne moins que les multiples.'); }
 
+{ const s = content(2, 'Le taux d’actualisation de Disty : 9,5 %');
+  const bx = [['Coût des capitaux propres', '10,85 %', 'Ke = 3,71 % + 0,77 × 6,7 % + 2 %', 'Taux sans risque + bêta × prime de marché + prime de taille'], ['Coût moyen pondéré du capital', '9,50 %', 'CMPC = 80 % × 10,85 % + 20 % × 4,08 %', 'Poids des fonds propres et de la dette, dette après impôt'], ['Croissance à l’infini', '2 %', 'g = 2 %', 'Inflation (≈ 1 %) + croissance réelle prudente']];
+  for (let i = 0; i < 3; i++) { const x = 0.5 + i * 4.18; A_(i);
+    card(s, x, 1.95, 3.97, 3.45);
+    txt(s, bx[i][0], { x: x + 0.25, y: 2.1, w: 3.5, h: 0.5, fontSize: 15, bold: true, color: GREY });
+    txt(s, bx[i][1], { x: x + 0.25, y: 2.65, w: 3.5, h: 1.0, fontSize: 46, bold: true, color: [NAVY, RED, CYAN][i], valign: 'middle' });
+    txt(s, bx[i][2], { x: x + 0.25, y: 3.8, w: 3.55, h: 0.45, fontSize: 14, bold: true });
+    txt(s, bx[i][3], { x: x + 0.25, y: 4.3, w: 3.5, h: 0.9, fontSize: 13, color: GREY }); }
+  await why(s, 'Prime de taille de 2 % : Disty est une petite société, cotée sur le marché alternatif, donc peu liquide.');
+  await calc(s, 'Bons du Trésor 10 ans 3,71 % (nov. 2026)  ·  prime de risque 6,7 % (AGR)  ·  bêta 0,64 désendetté (Damodaran) → 0,77  ·  dette à 5,10 % × (1 − 20 % d’IS) = 4,08 %'); }
+
 { const s = content(2, 'DCF : Disty vaut 232 DH par action');
   A_(0); card(s, 0.5, 1.95, 7.9, 3.45);
   const rows = dcf.rows;
@@ -346,17 +357,6 @@ await divider(7);
   CUR = -1; mini(s); num(s); }
 
 // ============ ANNEXES (non présentées, en cas de question) ============
-{ const s = content(8, 'Le taux d’actualisation de Disty : 9,5 %');
-  const bx = [['Coût des capitaux propres', '10,85 %', 'Ke = 3,71 % + 0,77 × 6,7 % + 2 %', 'Taux sans risque + bêta × prime de marché + prime de taille'], ['Coût moyen pondéré du capital', '9,50 %', 'CMPC = 80 % × 10,85 % + 20 % × 4,08 %', 'Poids des fonds propres et de la dette, dette après impôt'], ['Croissance à l’infini', '2 %', 'g = 2 %', 'Inflation (≈ 1 %) + croissance réelle prudente']];
-  for (let i = 0; i < 3; i++) { const x = 0.5 + i * 4.18; A_(i);
-    card(s, x, 1.95, 3.97, 3.45);
-    txt(s, bx[i][0], { x: x + 0.25, y: 2.1, w: 3.5, h: 0.5, fontSize: 15, bold: true, color: GREY });
-    txt(s, bx[i][1], { x: x + 0.25, y: 2.65, w: 3.5, h: 1.0, fontSize: 46, bold: true, color: [NAVY, RED, CYAN][i], valign: 'middle' });
-    txt(s, bx[i][2], { x: x + 0.25, y: 3.8, w: 3.55, h: 0.45, fontSize: 14, bold: true });
-    txt(s, bx[i][3], { x: x + 0.25, y: 4.3, w: 3.5, h: 0.9, fontSize: 13, color: GREY }); }
-  await why(s, 'Prime de taille de 2 % : Disty est une petite société, cotée sur le marché alternatif, donc peu liquide.');
-  await calc(s, 'Bons du Trésor 10 ans 3,71 % (nov. 2026)  ·  prime de risque 6,7 % (AGR)  ·  bêta 0,64 désendetté (Damodaran) → 0,77  ·  dette à 5,10 % × (1 − 20 % d’IS) = 4,08 %'); }
-
 { const s = content(8, 'Éviter les causes classiques d’échec');
   A_(0); card(s, 0.5, 1.95, 12.33, 3.45);
   const rk = [['Le Conseil de la Concurrence impose des conditions', 'Élevé', 'Proposer d’emblée deux réseaux commerciaux distincts'], ['Un constructeur refuse un distributeur unique', 'Moyen', 'Accord préalable des constructeurs (condition suspensive)'], ['Le fondateur et les commerciaux partent', 'Moyen', 'Conservation des actions, rôle de direction, non-concurrence'], ['Les synergies sont surestimées', 'Faible', 'Chiffrage prudent : la fusion reste neutre sans synergies']];
