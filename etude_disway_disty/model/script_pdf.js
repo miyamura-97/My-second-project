@@ -25,8 +25,8 @@ const leg = (w, r, sec) => cell(CW / 2, [P(who(w), { size: 34, bold: true, color
 C.push(new Table({ width: { size: CW, type: WidthType.DXA }, columnWidths: [CW / 2, CW / 2], rows: [new TableRow({ children: [leg('A', 'Diapositives 1 à 12 : le problème de Disway, le choix de Disty, les méthodes d’évaluation', tot.A), leg('B', 'Diapositives 13 à 27 : la valeur de Disty, comment payer, la parité, la mise en œuvre, la décision (28 et 29 : annexes)', tot.B)] })] }));
 C.push(P('', { after: 200 }));
 C.push(P('Comment utiliser ce document', { size: 28, bold: true, color: NAVY, after: 100 }));
-['À l’oral, dites seulement le résultat et ce qu’il veut dire. Sur les diapositives clés (13, 15, 16, 17), le calcul est affiché dans l’encadré bleu « Calcul » ; pour les autres, il est dans les réponses « Si le prof demande ».', 'Le professeur peut vous interrompre à chaque diapositive : les réponses prêtes sont dans les encadrés « Si le prof demande ».', 'Une bonne réponse a toujours la même forme : le chiffre, d’où il vient, et pourquoi nous l’avons choisi.', 'Si vous ne savez pas : « C’est une hypothèse de notre étude, elle est détaillée dans le rapport. »', 'Passage de relais à la diapositive 12 : Personne A dit « Je laisse [prénom de B] présenter le résultat. »']
-  .forEach(t => C.push(new Paragraph({ numbering: { reference: 'b', level: 0 }, children: [run(t, { size: 24 })], spacing: { after: 80 } })));
+['À l’oral, dites seulement le résultat et ce qu’il veut dire. Tout ce qu’il faut dire est écrit en grand dans « À DIRE », y compris la phrase des pages de section. Sur les diapositives clés (13, 15, 16, 17), le calcul est affiché dans l’encadré bleu « Calcul » ; pour les autres, il est dans les réponses « Si le prof demande ».', 'Le professeur peut vous interrompre à chaque diapositive : les réponses prêtes sont dans les encadrés « Si le prof demande ».', 'Une bonne réponse a toujours la même forme : le chiffre, d’où il vient, et pourquoi nous l’avons choisi.', 'Si vous ne savez pas : « C’est une hypothèse de notre étude, elle est détaillée dans le rapport. »', 'Passage de relais à la diapositive 12 : Personne A dit « Je laisse [prénom de B] présenter le résultat. »']
+  .forEach(t => C.push(new Paragraph({ numbering: { reference: 'b', level: 0 }, children: [run(t, { size: 28 })], spacing: { after: 100 } })));
 
 // ---------- Une page par diapositive (les pages de section sont rattachées à la diapositive suivante) ----------
 let pendingDiv = null;
@@ -34,23 +34,21 @@ S.forEach((e, i) => {
   const isDiv = !!e.div;
   if (isDiv) { pendingDiv = e; return; }
   C.push(new Paragraph({ children: [new PageBreak()] }));
-  if (pendingDiv) {
-    C.push(P([run(`Avant : diapo ${String(pendingDiv.n).padStart(2, '0')} (page de section) – ${who(pendingDiv.who)} dit : `, { size: 22, color: GREY }), run('« ' + pendingDiv.text + ' »', { size: 22, it: true, color: col(pendingDiv.who) })], { after: 120 }));
-    pendingDiv = null;
-  }
+  const divPart = pendingDiv ? [P(`D’ABORD, DIAPO ${String(pendingDiv.n).padStart(2, '0')} (page de section) :`, { size: 22, bold: true, color: GREY, after: 40 }), P(pendingDiv.text, { size: 38, line: 400, after: 160 }), P(`PUIS, DIAPO ${String(e.n).padStart(2, '0')} :`, { size: 22, bold: true, color: GREY, after: 40 })] : [];
+  pendingDiv = null;
   const sec = dur(e.text);
   C.push(new Table({ width: { size: CW, type: WidthType.DXA }, columnWidths: [CW], rows: [new TableRow({ children: [cell(CW, [P([run(`DIAPO ${String(e.n).padStart(2, '0')}  ·  ${e.title}`, { size: 28, bold: true, color: 'FFFFFF' }), run(`      ${who(e.who)}  ·  ≈ ${mmss(sec)}`, { size: 24, color: 'FFFFFF' })], { after: 0 })], { fill: col(e.who), m: { top: 90, bottom: 90, left: 200, right: 200 } })] })] }));
-  const left = 8500, right = CW - left;
+  const left = 6400, right = CW - left;
   C.push(new Table({ width: { size: CW, type: WidthType.DXA }, columnWidths: [left, right], rows: [new TableRow({ children: [
-    cell(left, [new Paragraph({ children: [new ImageRun({ type: 'png', data: thumb(e.n), transformation: { width: 555, height: 312 } })] })], { m: { top: 160, bottom: 80, left: 0, right: 200 } }),
-    cell(right, [P('À DIRE', { size: 20, bold: true, color: col(e.who), after: 60 }), P(e.text, { size: 29, line: 360, after: 0 })], { m: { top: 160, bottom: 80, left: 200, right: 100 } })] })] }));
+    cell(left, [new Paragraph({ children: [new ImageRun({ type: 'png', data: thumb(e.n), transformation: { width: 410, height: 231 } })] })], { m: { top: 160, bottom: 80, left: 0, right: 200 } }),
+    cell(right, [P('À DIRE', { size: 24, bold: true, color: col(e.who), after: 80 }), ...divPart, P(e.text, { size: 40, line: 420, after: 0 })], { m: { top: 160, bottom: 80, left: 200, right: 100 } })] })] }));
   if (e.qa.length) {
-    C.push(P('SI LE PROF DEMANDE…', { size: 20, bold: true, color: RED, after: 60 }));
-    const qw = 5600, aw = CW - qw;
+    C.push(P('SI LE PROF DEMANDE…', { size: 26, bold: true, color: RED, after: 60 }));
+    const qw = 5200, aw = CW - qw;
     const brd = { style: BorderStyle.SINGLE, size: 4, color: 'E4E7EC' }; const B4 = { top: brd, bottom: brd, left: none, right: none };
     C.push(new Table({ width: { size: CW, type: WidthType.DXA }, columnWidths: [qw, aw], rows: e.qa.map(([q, a]) => new TableRow({ children: [
-      cell(qw, [P('« ' + q + ' »', { size: 24, bold: true, color: NAVY, after: 0 })], { borders: B4, fill: RED2, m: { top: 70, bottom: 70, left: 140, right: 140 } }),
-      cell(aw, [P(a, { size: 24, after: 0 })], { borders: B4, m: { top: 70, bottom: 70, left: 160, right: 140 } })] })) }));
+      cell(qw, [P('« ' + q + ' »', { size: 30, bold: true, color: NAVY, after: 0 })], { borders: B4, fill: RED2, m: { top: 70, bottom: 70, left: 140, right: 140 } }),
+      cell(aw, [P(a, { size: 30, after: 0 })], { borders: B4, m: { top: 70, bottom: 70, left: 160, right: 140 } })] })) }));
   }
 });
 
@@ -65,7 +63,7 @@ const QG = [
  ['Pourquoi une parité de 10 pour 19 et pas celle de la bourse (0,467) ?', 'La règle est la même méthode pour les deux sociétés. Avec la parité de bourse, les actionnaires de Disty recevraient moins que ce qu’ils apportent : ils refuseraient.'],
  ['Quelles sont les limites de votre étude ?', 'Certaines données n’ont pas pu être vérifiées dans les documents originaux, les synergies sont des hypothèses, et les parts de marché ne sont pas publiées. Le risque de concurrence reste le principal point à surveiller.'],
 ];
-QG.forEach(([q, a]) => { C.push(P('« ' + q + ' »', { size: 25, bold: true, color: NAVY, after: 60 })); C.push(P(a, { size: 24, after: 220, line: 310 })); });
+QG.forEach(([q, a]) => { C.push(P('« ' + q + ' »', { size: 30, bold: true, color: NAVY, after: 60 })); C.push(P(a, { size: 28, after: 240, line: 330 })); });
 
 const doc = new Document({
   numbering: { config: [{ reference: 'b', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 340, hanging: 220 } } } }] }] },

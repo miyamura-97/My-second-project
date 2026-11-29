@@ -66,10 +66,10 @@ const S = [
    qa: [['Et si le Conseil de la Concurrence refuse ?', 'Nous avons un point d’arrêt : si la part de marché cumulée dépasse nettement 50 %, on revoit le projet.'], ['Que fait Disway demain ?', 'Elle demande l’accord de son conseil, puis contacte le fondateur de Disty.']] },
  { n: 27, who: 'B', title: 'Sources', text: 'Nos sources sont à l’écran. Nous sommes prêts pour vos questions.', qa: [] },
  { n: 28, annex: true, who: 'B', title: 'Annexe – Taux d’actualisation',
-   text: 'Annexe : à montrer seulement si le professeur pose la question.',
+   text: 'Notre taux d’actualisation est de 9,5 %. Les actionnaires demandent 10,85 % : le taux sans risque, plus la prime de risque du secteur, plus 2 % parce que Disty est petite et peu échangée en bourse. La dette coûte 4,08 % après impôt. On pondère : 80 % de fonds propres, 20 % de dette, ce qui donne 9,5 %. Après 2030, nous supposons une croissance de 2 % par an.',
    qa: [['Comment obtenez-vous 10,85 % ?', 'Taux sans risque 3,71 % (bons du Trésor) + risque du secteur 0,77 × 6,7 % + 2 % parce que Disty est petite = 10,85 %.'], ['Pourquoi ajouter 2 % ?', 'Disty est petite et ses actions s’échangent peu en bourse : les investisseurs demandent plus de rendement.'], ['Et les 9,5 % ?', '80 % de fonds propres à 10,85 % + 20 % de dette à 4,08 % après impôt.']] },
  { n: 29, annex: true, who: 'B', title: 'Annexe – Risques d’échec',
-   text: 'Annexe : à montrer seulement si le professeur pose la question.',
+   text: 'Environ 70 % des fusions échouent, surtout à cause de la culture, de synergies surestimées ou d’une intégration ratée. Nous avons prévu une parade pour chaque risque. Le principal est le Conseil de la Concurrence : nous proposons dès le départ de garder deux réseaux commerciaux distincts. Et même si les synergies n’arrivent pas, la fusion en actions reste neutre, alors qu’un rachat en cash détruirait 167 millions.',
    qa: [['Et si les synergies n’arrivent pas ?', 'En actions, l’opération reste neutre : on ne perd rien. En cash, on aurait perdu 167 millions (399 − 232).'], ['Pourquoi autant d’échecs ?', 'Surtout à cause des différences de culture, de synergies trop optimistes et d’une intégration mal faite.']] },
 ];
 S.forEach(e => { e.justif = e.qa.map(([q, a]) => q + ' → ' + a); });
