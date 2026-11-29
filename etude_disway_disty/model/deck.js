@@ -146,7 +146,7 @@ await divider(0);
     c[3].forEach(([b, l], j) => { txt(s, b, { x: x + 0.4 + j * 2.85, y: 2.95, w: 2.7, h: 0.8, fontSize: 32, bold: true, color: c[1] }); txt(s, l, { x: x + 0.4 + j * 2.85, y: 3.75, w: 2.6, h: 0.7, fontSize: 14, color: GREY }); });
     txt(s, c[4], { x: x + 0.4, y: 4.7, w: 5.3, h: 0.45, fontSize: 15, bold: true }); }
   await why(s, 'La croissance interne seule est trop lente pour relancer le Maroc : nous étudions donc une cible.');
-  await calc(s, 'Argent bloqué : 43 centimes par dirham de ventes × 638 MDH (ventes de Disty) = 275 MDH  ·  Durée pour passer de 2 076 à 2 714 MDH : 3,1 ans à 9 % par an, 5,5 ans à 5 % par an'); }
+  await calc(s, '43 centimes bloqués par dirham de ventes (Disway 2025) × 638 MDH = 275 MDH  ·  2 076 → 2 714 MDH : 3,1 ans au rythme de 2025 (+9 %), 5,5 ans à 5 % (≈ moyenne 2023-2025 : +5,4 % par an)'); }
 
 // ============ 02 RECHERCHE ET ANALYSE DES CIBLES ============
 await divider(1);
