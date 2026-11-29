@@ -357,16 +357,6 @@ await divider(7);
   CUR = -1; mini(s); num(s); }
 
 // ============ ANNEXES (non présentées, en cas de question) ============
-{ const s = content(8, 'Éviter les causes classiques d’échec');
-  A_(0); card(s, 0.5, 1.95, 12.33, 3.45);
-  const rk = [['Le Conseil de la Concurrence impose des conditions', 'Élevé', 'Proposer d’emblée deux réseaux commerciaux distincts'], ['Un constructeur refuse un distributeur unique', 'Moyen', 'Accord préalable des constructeurs (condition suspensive)'], ['Le fondateur et les commerciaux partent', 'Moyen', 'Conservation des actions, rôle de direction, non-concurrence'], ['Les synergies sont surestimées', 'Faible', 'Chiffrage prudent : la fusion reste neutre sans synergies']];
-  [['Risque', 0.8, 4.6], ['Niveau', 5.5, 1.3], ['Parade', 7.0, 5.6]].forEach(([h, x, w]) => txt(s, h, { x, y: 2.05, w, h: 0.45, fontSize: 13, bold: true, color: GREY, valign: 'middle', align: h === 'Niveau' ? 'center' : 'left' }));
-  rk.forEach((r, i) => { const y = 2.6 + i * 0.68; A_(1 + i);
-    txt(s, r[0], { x: 0.8, y, w: 4.6, h: 0.55, fontSize: 14, bold: true, valign: 'middle' });
-    txt(s, r[1], { x: 5.5, y, w: 1.3, h: 0.55, fontSize: 14, bold: true, color: r[1] === 'Élevé' ? RED : (r[1] === 'Moyen' ? 'C77700' : GREEN), align: 'center', valign: 'middle' });
-    txt(s, r[2], { x: 7.0, y, w: 5.6, h: 0.55, fontSize: 14, valign: 'middle' }); });
-  await why(s, 'Environ 70 % des fusions échouent, surtout à cause de la culture, de synergies surestimées ou d’une intégration ratée.');
-  await calc(s, 'Sans synergies, la fusion en actions reste neutre (≈ 0 MDH) ; le rachat en cash détruirait alors 167 MDH (399 − 232)'); }
 
 await pres.writeFile({ fileName: path.join(__dirname, '..', 'Presentation_Disway_Disty.pptx') });
 console.log('ok', N);

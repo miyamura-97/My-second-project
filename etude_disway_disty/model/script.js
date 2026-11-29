@@ -1,4 +1,4 @@
-// Version orale : on dit le résultat, le calcul est affiché sur la diapositive. A : diapositives 1-13 ; B : 14-28 (29 : annexe).
+// Version orale : on dit le résultat, le calcul est affiché sur la diapositive. A : diapositives 1-13 ; B : 14-28.
 // qa = questions que le professeur peut poser en interrompant, avec une réponse simple.
 // Alimente les notes du PowerPoint (deck.js) et le PDF (script_pdf.js). L'ordre suit exactement les diapositives.
 const S = [
@@ -58,7 +58,7 @@ const S = [
    qa: [['Pourquoi passer par le Conseil de la Concurrence ?', 'La loi oblige à notifier si les ventes cumulées au Maroc dépassent 400 millions. Ici, c’est environ 2,2 milliards.'], ['Combien de temps ça prend ?', '60 jours, puis 90 jours de plus si l’examen est approfondi.'], ['Une condition suspensive, c’est quoi ?', 'Une condition à remplir avant que l’opération devienne définitive.']] },
  { n: 23, who: 'B', title: 'Partie 07', text: 'Septième étape : l’intégration.', div: true, qa: [] },
  { n: 24, who: 'B', title: 'Principe d’intégration',
-   text: 'Notre principe : intégrer les coulisses, garder deux vitrines. La logistique, l’informatique et la trésorerie sont mises en commun ; la marque Disty et ses commerciaux restent séparés. Nous suivrons trois indicateurs : les synergies, les ventes conservées et la dette. Les risques et leurs solutions sont en annexe.',
+   text: 'Notre principe : intégrer les coulisses, garder deux vitrines. La logistique, l’informatique et la trésorerie sont mises en commun ; la marque Disty et ses commerciaux restent séparés. Nous suivrons trois indicateurs : les synergies, les ventes conservées et la dette.',
    qa: [['Pourquoi garder la marque Disty ?', 'Les constructeurs veulent deux distributeurs : si on fusionne tout, certains pourraient partir. Et cela rassure le Conseil de la Concurrence.'], ['Que faites-vous les 100 premiers jours ?', 'Garder les personnes clés, rencontrer chaque constructeur, mettre en commun la logistique.']] },
  { n: 25, who: 'B', title: 'Partie 08', text: 'Dernière étape : la décision.', div: true, qa: [] },
  { n: 26, who: 'B', title: 'Matrice de décision',
@@ -68,9 +68,6 @@ const S = [
    text: 'Notre recommandation est donc claire. Un : fusionner Disty en actions, à 10 pour 19. Deux : ne pas racheter en cash. Trois : continuer à grandir en Afrique. Quatre : poser trois conditions, le Conseil de la Concurrence, les constructeurs et le fondateur. Ce qu’on retient : une bonne cible ne suffit pas ; c’est le mode de paiement qui décide si on crée de la valeur. Merci.',
    qa: [['Et si le Conseil de la Concurrence refuse ?', 'Nous avons un point d’arrêt : si la part de marché cumulée dépasse nettement 50 %, on revoit le projet.'], ['Que fait Disway demain ?', 'Elle demande l’accord de son conseil, puis contacte le fondateur de Disty.']] },
  { n: 28, who: 'B', title: 'Sources', text: 'Nos sources sont à l’écran. Nous sommes prêts pour vos questions.', qa: [] },
- { n: 29, annex: true, who: 'B', title: 'Annexe – Risques d’échec',
-   text: 'Environ 70 % des fusions échouent, surtout à cause de la culture, de synergies surestimées ou d’une intégration ratée. Nous avons prévu une parade pour chaque risque. Le principal est le Conseil de la Concurrence : nous proposons dès le départ de garder deux réseaux commerciaux distincts. Et même si les synergies n’arrivent pas, la fusion en actions reste neutre, alors qu’un rachat en cash détruirait 167 millions.',
-   qa: [['Et si les synergies n’arrivent pas ?', 'En actions, l’opération reste neutre : on ne perd rien. En cash, on aurait perdu 167 millions (399 − 232).'], ['Pourquoi autant d’échecs ?', 'Surtout à cause des différences de culture, de synergies trop optimistes et d’une intégration mal faite.']] },
-];
+ ];
 S.forEach(e => { e.justif = e.qa.map(([q, a]) => q + ' → ' + a); });
 module.exports = S;
