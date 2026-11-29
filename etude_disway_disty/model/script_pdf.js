@@ -18,20 +18,20 @@ const tot = { A: 0, B: 0 }; S.forEach(e => tot[e.who] += dur(e.text));
 
 const C = [];
 // ---------- Page de garde ----------
-C.push(P('VERSION ORALE', { size: 26, bold: true, color: CYAN, after: 120 }));
-C.push(P('Disway × Disty Technologies', { size: 60, bold: true, color: NAVY, after: 120 }));
+C.push(P('VERSION ORALE', { size: 26, bold: true, color: CYAN, after: 360 }));
+C.push(P('Disway × Disty Technologies', { size: 60, bold: true, color: NAVY, after: 160, line: 240 }));
 C.push(P('Ce qu’il faut dire sur chaque diapositive, en mots simples, et comment répondre si le professeur demande « pourquoi ? ».', { size: 28, color: '344054', after: 400 }));
 const leg = (w, r, sec) => cell(CW / 2, [P(who(w), { size: 34, bold: true, color: col(w), after: 60 }), P(r, { size: 24, after: 40 }), P('Temps de parole ≈ ' + mmss(sec), { size: 22, color: GREY, after: 0 })], { fill: LIGHT, m: { top: 220, bottom: 220, left: 260, right: 260 } });
-C.push(new Table({ width: { size: CW, type: WidthType.DXA }, columnWidths: [CW / 2, CW / 2], rows: [new TableRow({ children: [leg('A', 'Diapositives 1 à 15 : le problème de Disway, le choix de Disty, la valeur de Disty', tot.A), leg('B', 'Diapositives 16 à 30 : comment payer, la parité, la mise en œuvre, la décision', tot.B)] })] }));
+C.push(new Table({ width: { size: CW, type: WidthType.DXA }, columnWidths: [CW / 2, CW / 2], rows: [new TableRow({ children: [leg('A', 'Diapositives 1 à 14 : le problème de Disway, le choix de Disty, les méthodes d’évaluation', tot.A), leg('B', 'Diapositives 15 à 30 : la valeur de Disty, comment payer, la parité, la mise en œuvre, la décision', tot.B)] })] }));
 C.push(P('', { after: 200 }));
 C.push(P('Comment utiliser ce document', { size: 28, bold: true, color: NAVY, after: 100 }));
-['Ne lisez pas : retenez l’idée et les deux ou trois chiffres de chaque diapositive.', 'Le professeur peut vous interrompre à chaque diapositive : les réponses prêtes sont dans les encadrés « Si le prof demande ».', 'Une bonne réponse a toujours la même forme : le chiffre, d’où il vient, et pourquoi nous l’avons choisi.', 'Si vous ne savez pas : « C’est une hypothèse de notre étude, elle est détaillée dans le rapport. »', 'Passage de relais à la diapositive 15 : Personne A dit « Je laisse [prénom de B] présenter l’opération. »']
+['Chaque texte suit le même fil : ce qu’on a pris, le calcul, ce qu’on remarque, la conclusion. Retenez ce fil plutôt que les mots exacts.', 'Le professeur peut vous interrompre à chaque diapositive : les réponses prêtes sont dans les encadrés « Si le prof demande ».', 'Une bonne réponse a toujours la même forme : le chiffre, d’où il vient, et pourquoi nous l’avons choisi.', 'Si vous ne savez pas : « C’est une hypothèse de notre étude, elle est détaillée dans le rapport. »', 'Passage de relais à la diapositive 14 : Personne A dit « Je laisse [prénom de B] présenter le résultat. »']
   .forEach(t => C.push(new Paragraph({ numbering: { reference: 'b', level: 0 }, children: [run(t, { size: 24 })], spacing: { after: 80 } })));
 
 // ---------- Une page par diapositive (les pages de section sont rattachées à la diapositive suivante) ----------
 let pendingDiv = null;
 S.forEach((e, i) => {
-  const isDiv = e.qa.length === 0 && e.text.split(/\s+/).length < 12 && e.n !== 30;
+  const isDiv = !!e.div;
   if (isDiv) { pendingDiv = e; return; }
   C.push(new Paragraph({ children: [new PageBreak()] }));
   if (pendingDiv) {
