@@ -92,8 +92,8 @@ const CH = { catAxisLabelColor: GREY, valAxisLabelColor: GREY, catAxisLabelFontF
   s.addImage({ data: await icon(FA.FaHandshake), x: 9.95, y: 1.15, w: 2.0, h: 2.0 });
   txt(s, 'ÉTUDE DE CAS · FUSIONS & ACQUISITIONS', { x: 8.85, y: 3.55, w: 4.2, h: 0.6, fontSize: 12, bold: true, color: WHITE, align: 'center', charSpacing: 2 });
   A_(1);
-  s.addImage({ path: A('disty_color.png'), x: 0.8, y: 0.45, w: 4.3, h: 4.3 * 119 / 319 });
-  s.addImage({ path: A('logo_dark.png'), x: 0.75, y: 2.4, w: 4.6, h: 4.6 * 245 / 875 });
+  s.addImage({ path: A('logo_dark.png'), x: 0.75, y: 0.55, w: 4.6, h: 4.6 * 245 / 875 });
+  s.addImage({ path: A('disty_color.png'), x: 0.8, y: 2.2, w: 4.3, h: 4.3 * 119 / 319 });
   A_(2); rect(s, 0, 4.15, 9.6, 2.35, NAVY); rect(s, 9.6, 4.15, 0.45, 2.35, CYAN);
   txt(s, [{ text: 'CROÎTRE SEUL, ACHETER', options: { breakLine: true } }, { text: 'OU FUSIONNER ?', options: { color: 'FF6B6E' } }], { x: 0.7, y: 4.3, w: 8.7, h: 1.6, fontSize: 40, bold: true, color: WHITE, valign: 'middle' });
   txt(s, 'Stratégie de croissance de Disway', { x: 0.7, y: 5.85, w: 8.7, h: 0.45, fontSize: 14, color: 'C9D3E3' });
