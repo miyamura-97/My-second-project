@@ -68,11 +68,11 @@ async function why(s, text, y = 5.62) {
   txt(s, [{ text: 'Pourquoi ?  ', options: { bold: true, color: RED } }, { text, options: { color: INK } }], { x: 1.3, y, w: 11.4, h: 0.66, fontSize: 14, valign: 'middle' });
   CUR = p;
 }
-async function calc(s, text, tag = 'CALCUL', y = 6.36) {
+async function calc(s, text, tag = 'CALCUL', y = 6.31) {
   const p = CUR; CUR = 21;
-  rect(s, 0.5, y, 12.33, 0.5, 'E6F5FC');
-  s.addImage({ data: await icon(FA.FaCalculator, CYAN), x: 0.65, y: y + 0.12, w: 0.26, h: 0.26 });
-  txt(s, [{ text: tag + '   ', options: { bold: true, color: CYAN } }, { text, options: { color: INK } }], { x: 1.05, y, w: 11.7, h: 0.5, fontSize: 11.5, valign: 'middle' });
+  rect(s, 0.5, y, 12.33, 0.63, 'E6F5FC');
+  s.addImage({ data: await icon(FA.FaCalculator, CYAN), x: 0.63, y: y + 0.15, w: 0.32, h: 0.32 });
+  txt(s, [{ text: tag + '   ', options: { bold: true, color: CYAN } }, { text, options: { color: INK } }], { x: 1.05, y, w: 11.75, h: 0.63, fontSize: 14, valign: 'middle', margin: 2 });
   CUR = p;
 }
 async function divider(sec) {
@@ -123,7 +123,8 @@ await divider(0);
   txt(s, 'chiffre d’affaires au Maroc en 2025', { x: 7.9, y: 2.95, w: 4.9, h: 0.6, fontSize: 15 });
   A_(2); txt(s, '+63 %', { x: 7.9, y: 3.75, w: 4.9, h: 1.0, fontSize: 58, bold: true, color: NAVY });
   txt(s, 'chiffre d’affaires à l’international en 2025', { x: 7.9, y: 4.75, w: 4.9, h: 0.5, fontSize: 15 });
-  await why(s, 'Le Maroc pèse encore 76 % du chiffre d’affaires : sans relance locale, la croissance repose sur un seul relais.'); }
+  await why(s, 'Le Maroc pèse encore 76 % du chiffre d’affaires : sans relance locale, la croissance repose sur un seul relais.');
+  await calc(s, 'Maroc : 1 579 / 1 601 − 1 = −1,4 %  ·  International : 2 076 − 1 579 = 497 MDH, et 497 / 304 − 1 = +63 %  ·  Poids du Maroc : 1 579 / 2 076 = 76 %'); }
 
 { const s = content(0, 'Cinq objectifs fixés avec le client');
   A_(0); s.addImage({ data: await icon(FA.FaBullseye, RED), x: 0.9, y: 2.0, w: 3.2, h: 3.2 });
@@ -132,7 +133,8 @@ await divider(0);
     s.addShape(pres.shapes.OVAL, { x: 5.0, y, w: 0.5, h: 0.5, fill: { color: [NAVY, CYAN, SLATE, RED, NAVY][i] }, line: { color: [NAVY, CYAN, SLATE, RED, NAVY][i] } });
     txt(s, String(i + 1), { x: 5.0, y, w: 0.5, h: 0.5, fontSize: 14, bold: true, color: WHITE, align: 'center', valign: 'middle' });
     txt(s, [{ text: t + '   ', options: { bold: true, color: INK } }, { text: d, options: { color: GREY } }], { x: 5.7, y, w: 7.1, h: 0.5, fontSize: 17, valign: 'middle' }); });
-  await why(s, 'Disway distribue 98 % de son bénéfice en dividendes : elle a peu de cash pour acheter, d’où l’objectif de dette limitée.'); }
+  await why(s, 'Disway distribue 98 % de son bénéfice en dividendes : elle a peu de cash pour acheter, d’où l’objectif de dette limitée.');
+  await calc(s, 'Dividendes : 44 DH × 1 885 762 actions = 83 MDH, pour un bénéfice de 85 MDH  →  83 / 85 = 98 %  ·  Dette maximale fixée avec le client : 2,5 × EBITDA'); }
 
 { const s = content(0, 'Croissance interne ou externe ?');
   const cols = [['CROISSANCE INTERNE', NAVY, FA.FaSeedling, [['275 MDH', 'de capitaux à mobiliser'], ['3 à 5,5 ans', 'pour ajouter +638 MDH de CA']], 'Peu risquée, mais lente'], ['CROISSANCE EXTERNE', RED, FA.FaCodeMerge, [['Immédiat', '+638 MDH de CA dès le closing'], ['Synergies', 'achats, logistique, support']], 'Rapide, mais il faut payer le bon prix']];
@@ -143,7 +145,8 @@ await divider(0);
     txt(s, c[0], { x: x + 1.0, y: 1.95, w: 4.8, h: 0.75, fontSize: 17, bold: true, color: WHITE, charSpacing: 2, valign: 'middle' });
     c[3].forEach(([b, l], j) => { txt(s, b, { x: x + 0.4 + j * 2.85, y: 2.95, w: 2.7, h: 0.8, fontSize: 32, bold: true, color: c[1] }); txt(s, l, { x: x + 0.4 + j * 2.85, y: 3.75, w: 2.6, h: 0.7, fontSize: 14, color: GREY }); });
     txt(s, c[4], { x: x + 0.4, y: 4.7, w: 5.3, h: 0.45, fontSize: 15, bold: true }); }
-  await why(s, 'La croissance interne seule est trop lente pour relancer le Maroc : nous étudions donc une cible.'); }
+  await why(s, 'La croissance interne seule est trop lente pour relancer le Maroc : nous étudions donc une cible.');
+  await calc(s, 'Argent bloqué : 43 centimes par dirham de ventes × 638 MDH (ventes de Disty) = 275 MDH  ·  Durée pour passer de 2 076 à 2 714 MDH : 3,1 ans à 9 % par an, 5,5 ans à 5 % par an'); }
 
 // ============ 02 RECHERCHE ET ANALYSE DES CIBLES ============
 await divider(1);
@@ -171,7 +174,8 @@ await divider(1);
     await badge(s, fam[i][0], 4.75, y + 0.05, 0.6, [NAVY, CYAN, SLATE, RED][i]);
     txt(s, fam[i][1], { x: 5.55, y, w: 4.5, h: 0.7, fontSize: 18, bold: true, valign: 'middle' });
     txt(s, fam[i][2] + ' MDH/an', { x: 10.6, y, w: 2.2, h: 0.7, fontSize: 20, bold: true, color: [NAVY, CYAN, SLATE, RED][i], align: 'right', valign: 'middle' }); }
-  await why(s, 'Chiffrage volontairement prudent : surestimer les synergies est l’une des premières causes d’échec des fusions.'); }
+  await why(s, 'Chiffrage volontairement prudent : surestimer les synergies est l’une des premières causes d’échec des fusions.');
+  await calc(s, 'Par an (2030) : 4,3 + 2,0 + 0,9 − 0,8 ≈ 6,5 MDH  ·  Valeur aujourd’hui : gains 2027-2030 actualisés 19,5 + valeur terminale 44,5 = 64 MDH (après 9 MDH de coûts d’intégration)'); }
 
 // ============ 03 ÉVALUATION ============
 await divider(2);
@@ -187,7 +191,8 @@ await divider(2);
     txt(s, lo === hi ? f(lo, 0) + ' DH' : f(lo, 0) + ' – ' + f(hi, 0) + ' DH', { x: sx(hi) + 0.12, y, w: 1.8, h: 0.45, fontSize: 13, bold: true, color: c === RED ? RED : INK, valign: 'middle' }); });
   A_(6); s.addShape(pres.shapes.LINE, { x: sx(350), y: yT - 0.1, w: 0, h: 5 * rh + 0.1, line: { color: GREEN, width: 2.5 } });
   txt(s, 'Cours : 350 DH', { x: sx(350) - 0.9, y: yT + 5 * rh, w: 1.8, h: 0.35, fontSize: 13, bold: true, color: GREEN, align: 'center' });
-  await why(s, 'Le marché paie déjà une prime : Disty vaut en bourse 11,9 fois son EBITDA, contre 9,4 fois pour les distributeurs comparables.'); }
+  await why(s, 'Le marché paie déjà une prime : Disty vaut en bourse 11,9 fois son EBITDA, contre 9,4 fois pour les distributeurs comparables.');
+  await calc(s, 'ANCC = (185 − 19,5 − 3,8) ÷ 998 110 = 162 DH  ·  Rendement = 25,9 ÷ 10,85 % = 239 MDH ≈ 239 DH  ·  Multiples = 9,4 × 38,1 − 86,4 − 19,5 = 252 MDH ≈ 253 DH  ·  Cours : 350 DH'); }
 
 { const s = content(2, 'Méthode retenue : le DCF');
   A_(0); card(s, 0.5, 1.95, 12.33, 3.45);
@@ -310,7 +315,8 @@ await divider(7);
   A_(2); rect(s, 0.8, 4.78, 11.7, 0.03, LINE);
   txt(s, 'Score pondéré (sur 5)', { x: 0.8, y: 4.85, w: 3.7, h: 0.45, fontSize: 15, bold: true, valign: 'middle' });
   tot.forEach((t, j) => txt(s, f(t, 2), { x: xs[j] - 0.1, y: 4.85, w: 2.0, h: 0.45, fontSize: 22, bold: true, color: j === 3 ? RED : INK, align: 'center', valign: 'middle' }));
-  await why(s, 'C’est la seule option qui crée de la valeur tout en gardant une dette faible ; la croissance interne est sûre mais trop lente.'); }
+  await why(s, 'C’est la seule option qui crée de la valeur tout en gardant une dette faible ; la croissance interne est sûre mais trop lente.');
+  await calc(s, 'Fusion en actions : 0,30 × 4 + 0,20 × 4 + 0,20 × 5 + 0,15 × 3 + 0,15 × 2 = 3,75  ·  Même calcul pour chaque option : note × poids, puis on additionne'); }
 
 { const s = newSlide(); s.background = { color: BG };
   A_(0); rect(s, 0, 0, 5.1, 7.5, RED);
