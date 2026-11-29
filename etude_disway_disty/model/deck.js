@@ -12,6 +12,7 @@ const f = (x, d = 1) => (x < 0 ? '−' : '') + Math.abs(x).toFixed(d).replace('.
 const A = p => path.join(__dirname, 'assets', p);
 
 // Palette : rouge commun aux deux logos, bleu nuit et cyan de Disway
+const CYAN = '1AA3D6', SLATE = '717C8E', PAL = ['C41E24', '051B42', '1AA3D6', '717C8E'];
 const RED = 'C41E24', RED2 = 'FBE9E9', NAVY = '051B42', NAVY2 = '1B3A6B', BG = 'F3F3F3', WHITE = 'FFFFFF', INK = '1E1E1E', GREY = '6B7280', LINE = 'DADDE2', GREEN = '1E8E5A';
 const F = 'Calibri';
 const pres = new pptxgen(); pres.layout = 'LAYOUT_WIDE';
@@ -35,6 +36,7 @@ const txt = (s, t, o) => s.addText(t, { isTextBox: true, margin: 0, fontFace: F,
 const rect = (s, x, y, w, h, color, o = {}) => s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color }, line: { color }, ...o });
 const card = (s, x, y, w, h, fill = WHITE) => s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, shadow: SH() });
 async function badge(s, Comp, x, y, d, bg, fg = WHITE) { s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: bg }, line: { color: bg } }); s.addImage({ data: await icon(Comp, fg), x: x + d * 0.25, y: y + d * 0.25, w: d * 0.5, h: d * 0.5 }); }
+const mini = s => s.addImage({ path: A('logo_dark.png'), x: 0.5, y: 6.98, w: 0.27 * 875 / 245, h: 0.27 });
 const num = s => txt(s, String(N).padStart(2, '0'), { x: 12.3, y: 7.0, w: 0.5, h: 0.3, fontSize: 10, color: GREY, align: 'right' });
 
 const SECTIONS = [
@@ -54,7 +56,7 @@ function content(sec, title) {
   txt(s, n, { x: 0.5, y: 0.42, w: 0.5, h: 0.5, fontSize: 15, bold: true, color: WHITE, align: 'center', valign: 'middle' });
   txt(s, label.toUpperCase(), { x: 1.12, y: 0.42, w: 8, h: 0.5, fontSize: 11, bold: true, color: RED, charSpacing: 3, valign: 'middle' });
   txt(s, title, { x: 0.5, y: 1.0, w: 12.3, h: 0.75, fontSize: 26, bold: true, color: NAVY, valign: 'middle' });
-  txt(s, 'Disway × Disty Technologies', { x: 0.5, y: 7.0, w: 4, h: 0.3, fontSize: 9, color: GREY });
+  mini(s);
   num(s);
   return s;
 }
@@ -67,7 +69,7 @@ async function why(s, text, y = 5.62) {
 }
 async function calc(s, text, y = 6.42) {
   const p = CUR; CUR = 21;
-  s.addImage({ data: await icon(FA.FaCalculator, GREY), x: 0.52, y: y + 0.06, w: 0.2, h: 0.2 });
+  s.addImage({ data: await icon(FA.FaCalculator, CYAN), x: 0.52, y: y + 0.06, w: 0.2, h: 0.2 });
   txt(s, text, { x: 0.82, y, w: 12.0, h: 0.32, fontSize: 11, color: GREY, valign: 'middle' });
   CUR = p;
 }
@@ -75,11 +77,11 @@ async function divider(sec) {
   const s = newSlide(); s.background = { color: BG };
   const [n, label, Comp] = SECTIONS[sec];
   A_(0); rect(s, 3.7, 0.75, 9.1, 6.0, RED);
-  A_(1); rect(s, 0.5, 1.45, 4.6, 2.9, NAVY, { shadow: SH() });
+  A_(1); rect(s, 0.5, 1.45, 4.6, 2.9, NAVY, { shadow: SH() }); rect(s, 4.3, 3.9, 1.3, 1.3, CYAN);
   s.addImage({ data: await icon(Comp), x: 2.15, y: 2.25, w: 1.3, h: 1.3 });
   A_(2); txt(s, n, { x: 6.0, y: 3.3, w: 3, h: 1.0, fontSize: 54, bold: true, color: WHITE });
   txt(s, label.toUpperCase(), { x: 6.0, y: 4.3, w: 6.5, h: 1.8, fontSize: 40, bold: true, color: WHITE, valign: 'top' });
-  CUR = -1; num(s);
+  CUR = -1; mini(s); num(s);
 }
 const CH = { catAxisLabelColor: GREY, valAxisLabelColor: GREY, catAxisLabelFontFace: F, valAxisLabelFontFace: F, dataLabelFontFace: F, catAxisLabelFontSize: 13, dataLabelFontSize: 13, valGridLine: { style: 'none' }, catGridLine: { style: 'none' }, valAxisHidden: true, dataLabelColor: INK, legendFontFace: F, legendFontSize: 13 };
 
@@ -93,7 +95,7 @@ const CH = { catAxisLabelColor: GREY, valAxisLabelColor: GREY, catAxisLabelFontF
   s.addImage({ path: A('logo_dark.png'), x: 0.7, y: 0.9, w: 3.6, h: 3.6 * 245 / 875 });
   txt(s, '×', { x: 4.4, y: 0.75, w: 0.7, h: 1.3, fontSize: 40, color: GREY, align: 'center', valign: 'middle' });
   s.addImage({ path: A('disty_color.png'), x: 5.2, y: 0.95, w: 2.9, h: 2.9 * 119 / 319 });
-  A_(2); rect(s, 0, 4.15, 9.6, 2.35, NAVY);
+  A_(2); rect(s, 0, 4.15, 9.6, 2.35, NAVY); rect(s, 9.6, 4.15, 0.45, 2.35, CYAN);
   txt(s, [{ text: 'CROÎTRE SEUL, ACHETER', options: { breakLine: true } }, { text: 'OU FUSIONNER ?', options: { color: 'FF6B6E' } }], { x: 0.7, y: 4.3, w: 8.7, h: 1.6, fontSize: 40, bold: true, color: WHITE, valign: 'middle' });
   txt(s, 'Stratégie de croissance de Disway · données au 29 novembre 2026', { x: 0.7, y: 5.85, w: 8.7, h: 0.45, fontSize: 14, color: 'C9D3E3' });
   CUR = -1; }
@@ -105,17 +107,17 @@ const CH = { catAxisLabelColor: GREY, valAxisLabelColor: GREY, catAxisLabelFontF
   txt(s, 'Les étapes d’une opération de fusion-acquisition, appliquées à Disway', { x: 4.1, y: 0.55, w: 8.7, h: 0.8, fontSize: 16, color: GREY, valign: 'middle' });
   for (let i = 0; i < 8; i++) { const x = 0.5 + (i % 4) * 3.1, y = 1.9 + Math.floor(i / 4) * 2.45; A_(i);
     card(s, x, y, 2.9, 2.2);
-    await badge(s, SECTIONS[i][2], x + 0.25, y + 0.3, 0.75, i % 2 ? NAVY : RED);
-    txt(s, SECTIONS[i][0], { x: x + 1.15, y: y + 0.3, w: 1.5, h: 0.75, fontSize: 30, bold: true, color: i % 2 ? NAVY : RED, valign: 'middle' });
+    await badge(s, SECTIONS[i][2], x + 0.25, y + 0.3, 0.75, PAL[i % 4]);
+    txt(s, SECTIONS[i][0], { x: x + 1.15, y: y + 0.3, w: 1.5, h: 0.75, fontSize: 30, bold: true, color: PAL[i % 4], valign: 'middle' });
     txt(s, SECTIONS[i][1], { x: x + 0.25, y: y + 1.25, w: 2.45, h: 0.8, fontSize: 16, bold: true, color: INK, valign: 'top' }); }
-  CUR = -1; num(s); }
+  CUR = -1; mini(s); num(s); }
 
 // ============ 01 PLANIFICATION STRATÉGIQUE ============
 await divider(0);
 { const s = content(0, 'Disway grandit à l’international, mais recule au Maroc');
   A_(0); card(s, 0.5, 1.95, 6.9, 3.45);
   s.addChart(pres.charts.BAR, [{ name: 'Maroc', labels: ['2024', '2025'], values: [1601, 1579] }, { name: 'International', labels: ['2024', '2025'], values: [W.ca24 - 1601, W.ca25 - 1579] }],
-    { x: 0.7, y: 2.0, w: 6.5, h: 3.35, barDir: 'bar', barGrouping: 'stacked', chartColors: [NAVY, RED], showValue: true, dataLabelPosition: 'ctr', dataLabelFontBold: true, dataLabelFormatCode: '0', showLegend: true, legendPos: 'b', barGapWidthPct: 50, ...CH, dataLabelColor: WHITE, showTitle: true, title: 'Chiffre d’affaires (MDH)', titleFontSize: 14, titleColor: NAVY, titleFontFace: F });
+    { x: 0.7, y: 2.0, w: 6.5, h: 3.35, barDir: 'bar', barGrouping: 'stacked', chartColors: [NAVY, CYAN], showValue: true, dataLabelPosition: 'ctr', dataLabelFontBold: true, dataLabelFormatCode: '0', showLegend: true, legendPos: 'b', barGapWidthPct: 50, ...CH, dataLabelColor: WHITE, showTitle: true, title: 'Chiffre d’affaires (MDH)', titleFontSize: 14, titleColor: NAVY, titleFontFace: F });
   A_(1); txt(s, '−1,4 %', { x: 7.9, y: 1.95, w: 4.9, h: 1.0, fontSize: 58, bold: true, color: RED });
   txt(s, 'chiffre d’affaires au Maroc en 2025 (−7 % au 1er semestre 2026)', { x: 7.9, y: 2.95, w: 4.9, h: 0.6, fontSize: 15 });
   A_(2); txt(s, '+63 %', { x: 7.9, y: 3.75, w: 4.9, h: 1.0, fontSize: 58, bold: true, color: NAVY });
@@ -127,7 +129,7 @@ await divider(0);
   A_(0); s.addImage({ data: await icon(FA.FaBullseye, RED), x: 0.9, y: 2.0, w: 3.2, h: 3.2 });
   const o = [['Relancer le Maroc', 'CA Maroc ≥ 2,2 Md DH en 2028'], ['Consolider le leadership', '≈ 3 Md DH de CA groupe'], ['Enrichir les marques', 'gaming, IA, impression'], ['Rester solide', 'dette nette / EBITDA < 2,5 fois'], ['Créer de la valeur', 'pour chaque action']];
   o.forEach(([t, d], i) => { const y = 1.95 + i * 0.7; A_(1 + i);
-    s.addShape(pres.shapes.OVAL, { x: 5.0, y, w: 0.5, h: 0.5, fill: { color: i === 3 ? RED : NAVY }, line: { color: i === 3 ? RED : NAVY } });
+    s.addShape(pres.shapes.OVAL, { x: 5.0, y, w: 0.5, h: 0.5, fill: { color: [NAVY, CYAN, SLATE, RED, NAVY][i] }, line: { color: [NAVY, CYAN, SLATE, RED, NAVY][i] } });
     txt(s, String(i + 1), { x: 5.0, y, w: 0.5, h: 0.5, fontSize: 14, bold: true, color: WHITE, align: 'center', valign: 'middle' });
     txt(s, [{ text: t + '   ', options: { bold: true, color: INK } }, { text: d, options: { color: GREY } }], { x: 5.7, y, w: 7.1, h: 0.5, fontSize: 17, valign: 'middle' }); });
   await why(s, 'Disway distribue 98 % de son bénéfice en dividendes : elle a peu de cash pour acheter, d’où l’objectif de dette limitée.');
@@ -180,10 +182,10 @@ await divider(1);
   const r4 = syn.rows[4];
   const fam = [[FA.FaTruckFast, 'Opérationnelles', '+' + f(r4.achats + r4.logistique, 1), 'meilleurs prix d’achat et logistique commune'], [FA.FaSitemap, 'Organisationnelles', '+' + f(r4.structure, 1), 'une seule cotation, un audit, un système informatique'], [FA.FaPiggyBank, 'Financières', '+' + f(r4.financieres, 1), 'financement du stock à un taux plus bas'], [FA.FaStore, 'Commerciales', f(r4.revenus + r4.dyssyn, 1), 'ventes en Afrique, moins les clients perdus']];
   for (let i = 0; i < 4; i++) { const y = 1.95 + i * 0.86; A_(1 + i);
-    await badge(s, fam[i][0], 4.75, y + 0.05, 0.6, i === 3 ? RED : NAVY);
+    await badge(s, fam[i][0], 4.75, y + 0.05, 0.6, [NAVY, CYAN, SLATE, RED][i]);
     txt(s, fam[i][1], { x: 5.55, y, w: 3.0, h: 0.4, fontSize: 16, bold: true });
     txt(s, fam[i][3], { x: 5.55, y: y + 0.38, w: 5.3, h: 0.35, fontSize: 13, color: GREY });
-    txt(s, fam[i][2] + ' MDH/an', { x: 10.6, y, w: 2.2, h: 0.7, fontSize: 20, bold: true, color: i === 3 ? RED : NAVY, align: 'right', valign: 'middle' }); }
+    txt(s, fam[i][2] + ' MDH/an', { x: 10.6, y, w: 2.2, h: 0.7, fontSize: 20, bold: true, color: [NAVY, CYAN, SLATE, RED][i], align: 'right', valign: 'middle' }); }
   await why(s, 'Chiffrage volontairement prudent : surestimer les synergies est l’une des premières causes d’échec des fusions.');
   await calc(s, 'Achats 0,3 % × 919 = 2,8 + logistique 1,5 + support 2,0 + financement 0,95 + Afrique 0,9 − clients perdus 1,7 = 6,45 MDH/an → actualisés à 9,5 % = 64 MDH'); }
 
@@ -194,7 +196,7 @@ await divider(2);
   for (let i = 0; i < 3; i++) { const x = 0.5 + i * 4.18; A_(i);
     card(s, x, 1.95, 3.97, 3.45);
     txt(s, bx[i][0], { x: x + 0.25, y: 2.1, w: 3.5, h: 0.5, fontSize: 15, bold: true, color: GREY });
-    txt(s, bx[i][1], { x: x + 0.25, y: 2.65, w: 3.5, h: 1.0, fontSize: 46, bold: true, color: i === 1 ? RED : NAVY, valign: 'middle' });
+    txt(s, bx[i][1], { x: x + 0.25, y: 2.65, w: 3.5, h: 1.0, fontSize: 46, bold: true, color: [NAVY, RED, CYAN][i], valign: 'middle' });
     txt(s, bx[i][2], { x: x + 0.25, y: 3.8, w: 3.55, h: 0.45, fontSize: 14, bold: true });
     txt(s, bx[i][3], { x: x + 0.25, y: 4.3, w: 3.5, h: 0.9, fontSize: 13, color: GREY }); }
   await why(s, 'Prime de taille de 2 % : Disty est une petite société, cotée sur le marché alternatif, donc peu liquide.');
@@ -203,7 +205,7 @@ await divider(2);
 { const s = content(2, 'Toutes les méthodes placent Disty sous son cours de bourse');
   A_(0); card(s, 0.5, 1.95, 12.33, 3.45);
   const X0 = 3.7, X1 = 12.3, V0 = 100, V1 = 420, sx = v => X0 + (v - V0) / (V1 - V0) * (X1 - X0);
-  const rows = [['ANCC', R.ancc.vmi, R.ancc.vmi, NAVY2], ['Valeur de rendement', R.vr.sens['14%'] / D.shares * 1e6, R.vr.sens['10%'] / D.shares * 1e6, NAVY2], ['DCF (retenu)', R.dcf_scen.prudent, R.dcf_scen.optimiste, RED], ['Goodwill', R.goodwill.pa_5, R.goodwill.pa_perp, NAVY2], ['Multiples', R.multiples.res['prudent (Q1)'].pa, R.multiples.res['optimiste (Q3)'].pa, NAVY2]];
+  const rows = [['ANCC', R.ancc.vmi, R.ancc.vmi, SLATE], ['Valeur de rendement', R.vr.sens['14%'] / D.shares * 1e6, R.vr.sens['10%'] / D.shares * 1e6, SLATE], ['DCF (retenu)', R.dcf_scen.prudent, R.dcf_scen.optimiste, RED], ['Goodwill', R.goodwill.pa_5, R.goodwill.pa_perp, SLATE], ['Multiples', R.multiples.res['prudent (Q1)'].pa, R.multiples.res['optimiste (Q3)'].pa, CYAN]];
   const yT = 2.15, rh = 0.58;
   rows.forEach(([n, lo, hi, c], i) => { const y = yT + i * rh, w = Math.max(sx(hi) - sx(lo), 0.12); A_(1 + i);
     txt(s, n, { x: 0.8, y, w: 2.8, h: 0.45, fontSize: 15, bold: true, color: c === RED ? RED : INK, valign: 'middle' });
@@ -245,7 +247,7 @@ await divider(3);
   const X0 = 1.3, X1 = 12.0, V0 = 200, V1 = 420, sx = v => X0 + (v - V0) / (V1 - V0) * (X1 - X0);
   rect(s, X0, 3.55, X1 - X0, 0.12, LINE);
   rect(s, sx(296), 3.55, sx(400) - sx(296), 0.12, RED);
-  const pts = [[232, 'Valeur seule', NAVY, 0], [296, 'Prix maximum\n(avec synergies)', NAVY, 1], [350, 'Cours de bourse', GREY, 0], [400, 'Offre en cash\n(prime 14 %)', RED, 1]];
+  const pts = [[232, 'Valeur seule', CYAN, 0], [296, 'Prix maximum\n(avec synergies)', NAVY, 1], [350, 'Cours de bourse', GREY, 0], [400, 'Offre en cash\n(prime 14 %)', RED, 1]];
   pts.forEach(([v, l, c, up], i) => { A_(1 + i);
     s.addShape(pres.shapes.OVAL, { x: sx(v) - 0.16, y: 3.45, w: 0.32, h: 0.32, fill: { color: c }, line: { color: WHITE, width: 2 } });
     txt(s, v + ' DH', { x: sx(v) - 1.0, y: up ? 2.1 : 3.95, w: 2.0, h: 0.5, fontSize: 22, bold: true, color: c, align: 'center' });
@@ -274,7 +276,7 @@ await divider(3);
   txt(s, '10 actions Disway × 441 DH', { x: 4.6, y: 4.15, w: 3.5, h: 0.4, fontSize: 14, bold: true, color: NAVY });
   A_(3); card(s, 8.1, 1.95, 4.73, 3.45);
   [['525 321', 'actions Disway nouvelles'], ['179,3 MDH', 'prime de fusion'], ['21,8 %', 'du capital pour les actionnaires de Disty']].forEach(([b, l], i) => {
-    txt(s, b, { x: 8.35, y: 2.1 + i * 1.07, w: 4.3, h: 0.55, fontSize: 26, bold: true, color: i === 2 ? RED : NAVY });
+    txt(s, b, { x: 8.35, y: 2.1 + i * 1.07, w: 4.3, h: 0.55, fontSize: 26, bold: true, color: [NAVY, CYAN, RED][i] });
     txt(s, l, { x: 8.35, y: 2.62 + i * 1.07, w: 4.3, h: 0.35, fontSize: 13, color: GREY }); });
   await why(s, 'Même méthode (DCF), même date pour les deux sociétés. Disty reçoit 21,8 %, dans sa contribution à l’ensemble (19,8 à 23,9 %).');
   await calc(s, '232,23 / 441,37 = 0,526 ≈ 10/19  ·  998 110 × 10/19 = 525 321 actions  ·  capital + 52,5 MDH (nominal 100 DH)  ·  prime de fusion = 231,8 − 52,5 = 179,3 MDH'); }
@@ -282,7 +284,7 @@ await divider(3);
 // ============ 05 APPROCHE, DUE DILIGENCE, NÉGOCIATION ============
 await divider(4);
 { const s = content(4, 'Une opération amicale et encadrée');
-  const cols = [[FA.FaHandshake, 'Approche', ['Contact avec le fondateur de Disty', 'Accord de confidentialité (NDA)', 'Lettre d’intention : exclusivité 3 mois'], NAVY], [FA.FaMagnifyingGlass, 'Due diligence', ['Stocks et créances (192 MDH)', 'Contrats avec les constructeurs', 'Fiscal et social'], RED], [FA.FaFileSignature, 'Négociation', ['Engagement du fondateur', 'Ajustement de la parité si passif caché', 'Clause de changement défavorable'], NAVY]];
+  const cols = [[FA.FaHandshake, 'Approche', ['Contact avec le fondateur de Disty', 'Accord de confidentialité (NDA)', 'Lettre d’intention : exclusivité 3 mois'], NAVY], [FA.FaMagnifyingGlass, 'Due diligence', ['Stocks et créances (192 MDH)', 'Contrats avec les constructeurs', 'Fiscal et social'], CYAN], [FA.FaFileSignature, 'Négociation', ['Engagement du fondateur', 'Ajustement de la parité si passif caché', 'Clause de changement défavorable'], RED]];
   for (let i = 0; i < 3; i++) { const x = 0.5 + i * 4.18, c = cols[i]; A_(i);
     card(s, x, 1.95, 3.97, 3.45);
     await badge(s, c[0], x + 0.3, 2.15, 0.75, c[3]);
@@ -297,8 +299,8 @@ await divider(5);
   const tl = [['Déc. – janv.', 'Approche, NDA, LOI'], ['Févr. – mars', 'Due diligence'], ['Mars – juil.', 'Conseil de la Concurrence'], ['Juil. – août', 'Assemblées et closing'], ['Sept. – déc.', 'Intégration']];
   A_(0); rect(s, 1.3, 2.38, 10.7, 0.08, LINE);
   tl.forEach(([d, t], i) => { const x = 0.6 + i * 2.45; A_(1 + i);
-    s.addShape(pres.shapes.OVAL, { x: x + 0.83, y: 2.2, w: 0.44, h: 0.44, fill: { color: i === 2 ? RED : NAVY }, line: { color: WHITE, width: 2 } });
-    txt(s, d, { x, y: 2.8, w: 2.1, h: 0.4, fontSize: 15, bold: true, color: i === 2 ? RED : NAVY, align: 'center' });
+    s.addShape(pres.shapes.OVAL, { x: x + 0.83, y: 2.2, w: 0.44, h: 0.44, fill: { color: [NAVY, CYAN, RED, SLATE, NAVY][i] }, line: { color: WHITE, width: 2 } });
+    txt(s, d, { x, y: 2.8, w: 2.1, h: 0.4, fontSize: 15, bold: true, color: [NAVY, CYAN, RED, SLATE, NAVY][i], align: 'center' });
     txt(s, t, { x, y: 3.2, w: 2.1, h: 0.6, fontSize: 13, color: GREY, align: 'center' }); });
   const cs = ['Autorisation du Conseil de la Concurrence', 'Accord des constructeurs (HP, Lenovo, Microsoft)', 'Engagement du fondateur de Disty', 'Rapport du commissaire à la fusion'];
   A_(6); txt(s, 'CONDITIONS SUSPENSIVES', { x: 0.5, y: 4.05, w: 6, h: 0.35, fontSize: 12, bold: true, color: RED, charSpacing: 2 });
@@ -319,7 +321,7 @@ await divider(6);
     txt(s, c[2].map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < 2 } })), { x: x + 0.35, y: 3.1, w: 3.4, h: 2.0, fontSize: 16, color: WHITE, paraSpaceAfter: 8 }); }
   A_(2); card(s, 8.86, 1.95, 3.97, 3.45);
   txt(s, 'INDICATEURS SUIVIS', { x: 9.1, y: 2.1, w: 3.5, h: 0.4, fontSize: 12, bold: true, color: RED, charSpacing: 2 });
-  [['≥ 5 MDH', 'de synergies par an'], ['≥ 97 %', 'du CA de Disty conservé'], ['< 2,5 fois', 'dette nette / EBITDA']].forEach(([b, l], i) => { txt(s, b, { x: 9.1, y: 2.55 + i * 0.92, w: 3.5, h: 0.5, fontSize: 22, bold: true, color: NAVY }); txt(s, l, { x: 9.1, y: 3.02 + i * 0.92, w: 3.5, h: 0.35, fontSize: 13, color: GREY }); });
+  [['≥ 5 MDH', 'de synergies par an'], ['≥ 97 %', 'du CA de Disty conservé'], ['< 2,5 fois', 'dette nette / EBITDA']].forEach(([b, l], i) => { txt(s, b, { x: 9.1, y: 2.55 + i * 0.92, w: 3.5, h: 0.5, fontSize: 22, bold: true, color: [CYAN, NAVY, SLATE][i] }); txt(s, l, { x: 9.1, y: 3.02 + i * 0.92, w: 3.5, h: 0.35, fontSize: 13, color: GREY }); });
   await why(s, 'Garder deux marques rassure les constructeurs, qui veulent deux distributeurs, et le Conseil de la Concurrence.');
   await calc(s, 'Plan des 100 jours : garder les 15 personnes clés, rencontrer chaque constructeur, logistique commune, un seul système informatique'); }
 
@@ -357,7 +359,7 @@ await divider(7);
   txt(s, 'NOTRE', { x: 0.6, y: 2.2, w: 4.2, h: 0.7, fontSize: 30, bold: true, color: WHITE, charSpacing: 3 });
   txt(s, 'RECOMMAN-\nDATION', { x: 0.6, y: 2.85, w: 4.4, h: 1.9, fontSize: 40, bold: true, color: WHITE });
   s.addImage({ path: A('logo_white.png'), x: 0.6, y: 6.3, w: 2.0, h: 2.0 * 245 / 875 });
-  const recs = [[FA.FaCodeMerge, 'Fusionner Disty en actions', 'Parité 10 : 19 · +50 MDH de valeur · dette 1,8 fois l’EBITDA', NAVY], [FA.FaBan, 'Ne pas racheter en cash', 'Au-delà de 296 DH par action, l’opération détruit de la valeur', RED], [FA.FaEarthAfrica, 'Continuer à grandir en Afrique', 'La croissance interne complète la fusion', NAVY], [FA.FaShieldHalved, 'Sous trois conditions', 'Conseil de la Concurrence · constructeurs · fondateur de Disty', RED]];
+  const recs = [[FA.FaCodeMerge, 'Fusionner Disty en actions', 'Parité 10 : 19 · +50 MDH de valeur · dette 1,8 fois l’EBITDA', NAVY], [FA.FaBan, 'Ne pas racheter en cash', 'Au-delà de 296 DH par action, l’opération détruit de la valeur', RED], [FA.FaEarthAfrica, 'Continuer à grandir en Afrique', 'La croissance interne complète la fusion', CYAN], [FA.FaShieldHalved, 'Sous trois conditions', 'Conseil de la Concurrence · constructeurs · fondateur de Disty', SLATE]];
   for (let i = 0; i < 4; i++) { const y = 0.8 + i * 1.42; A_(1 + i);
     card(s, 5.6, y, 7.23, 1.22);
     await badge(s, recs[i][0], 5.85, y + 0.24, 0.74, recs[i][3]);
@@ -375,9 +377,9 @@ await divider(7);
     ['Réglementation', ['Loi 104-12 modifiée par la loi 40-21, décret 2-23-273 (Conseil de la Concurrence)', 'Loi 26-03 relative aux offres publiques (AMMC)', 'Hypothèses du cabinet : business plan, synergies, calendrier (rapport, annexe A)']]];
   cols.forEach(([t, items], i) => { const x = 0.5 + i * 4.18; A_(i);
     card(s, x, 1.9, 3.97, 4.9);
-    txt(s, t, { x: x + 0.3, y: 2.1, w: 3.4, h: 0.45, fontSize: 18, bold: true, color: i === 1 ? NAVY : RED });
+    txt(s, t, { x: x + 0.3, y: 2.1, w: 3.4, h: 0.45, fontSize: 18, bold: true, color: [RED, NAVY, CYAN][i] });
     txt(s, items.map((it, j) => ({ text: it, options: { bullet: true, breakLine: j < items.length - 1 } })), { x: x + 0.3, y: 2.7, w: 3.4, h: 3.9, fontSize: 13, paraSpaceAfter: 8 }); });
-  CUR = -1; num(s); }
+  CUR = -1; mini(s); num(s); }
 
 await pres.writeFile({ fileName: path.join(__dirname, '..', 'Presentation_Disway_Disty.pptx') });
 console.log('ok', N);
