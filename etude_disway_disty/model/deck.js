@@ -120,7 +120,7 @@ await divider(0);
   s.addChart(pres.charts.BAR, [{ name: 'Maroc', labels: ['2024', '2025'], values: [1601, 1579] }, { name: 'International', labels: ['2024', '2025'], values: [W.ca24 - 1601, W.ca25 - 1579] }],
     { x: 0.7, y: 2.0, w: 6.5, h: 3.35, barDir: 'bar', barGrouping: 'stacked', chartColors: [NAVY, CYAN], showValue: true, dataLabelPosition: 'ctr', dataLabelFontBold: true, dataLabelFormatCode: '0', showLegend: true, legendPos: 'b', barGapWidthPct: 50, ...CH, dataLabelColor: WHITE, showTitle: true, title: 'Chiffre d’affaires (MDH)', titleFontSize: 14, titleColor: NAVY, titleFontFace: F });
   A_(1); txt(s, '−1,4 %', { x: 7.9, y: 1.95, w: 4.9, h: 1.0, fontSize: 58, bold: true, color: RED });
-  txt(s, 'chiffre d’affaires au Maroc en 2025 (−7 % au 1er semestre 2026)', { x: 7.9, y: 2.95, w: 4.9, h: 0.6, fontSize: 15 });
+  txt(s, 'chiffre d’affaires au Maroc en 2025', { x: 7.9, y: 2.95, w: 4.9, h: 0.6, fontSize: 15 });
   A_(2); txt(s, '+63 %', { x: 7.9, y: 3.75, w: 4.9, h: 1.0, fontSize: 58, bold: true, color: NAVY });
   txt(s, 'chiffre d’affaires à l’international en 2025', { x: 7.9, y: 4.75, w: 4.9, h: 0.5, fontSize: 15 });
   await why(s, 'Le Maroc pèse encore 76 % du chiffre d’affaires : sans relance locale, la croissance repose sur un seul relais.'); }
@@ -187,8 +187,7 @@ await divider(2);
     txt(s, lo === hi ? f(lo, 0) + ' DH' : f(lo, 0) + ' – ' + f(hi, 0) + ' DH', { x: sx(hi) + 0.12, y, w: 1.8, h: 0.45, fontSize: 13, bold: true, color: c === RED ? RED : INK, valign: 'middle' }); });
   A_(6); s.addShape(pres.shapes.LINE, { x: sx(350), y: yT - 0.1, w: 0, h: 5 * rh + 0.1, line: { color: GREEN, width: 2.5 } });
   txt(s, 'Cours : 350 DH', { x: sx(350) - 0.9, y: yT + 5 * rh, w: 1.8, h: 0.35, fontSize: 13, bold: true, color: GREEN, align: 'center' });
-  await why(s, 'Le marché paie déjà une prime : Disty vaut en bourse 11,9 fois son EBITDA, contre 9,4 fois pour les distributeurs comparables.');
-  await calc(s, 'Taux 9,5 % (annexe)  ·  ANCC = (185 − 19,5 − 3,8) / 998 110 = 162 DH  ·  Rendement = 25,9 / 10,85 %  ·  Multiples = 9,4 × 38,1 − 86,4 − 19,5 = 252 MDH'); }
+  await why(s, 'Le marché paie déjà une prime : Disty vaut en bourse 11,9 fois son EBITDA, contre 9,4 fois pour les distributeurs comparables.'); }
 
 { const s = content(2, 'Méthode retenue : le DCF');
   A_(0); card(s, 0.5, 1.95, 12.33, 3.45);
@@ -248,16 +247,16 @@ await divider(3);
   A_(2); for (let i = 0; i < 10; i++) rect(s, 4.6 + (i % 5) * (sq + g), 2.5 + Math.floor(i / 5) * (sq + g), sq, sq, NAVY);
   txt(s, '10 actions Disway × 441 DH', { x: 4.6, y: 4.15, w: 3.5, h: 0.4, fontSize: 14, bold: true, color: NAVY });
   A_(3); card(s, 8.1, 1.95, 4.73, 3.45);
-  [['525 321', 'actions Disway nouvelles'], ['179,3 MDH', 'prime de fusion'], ['21,8 %', 'du capital pour les actionnaires de Disty']].forEach(([b, l], i) => {
-    txt(s, b, { x: 8.35, y: 2.1 + i * 1.07, w: 4.3, h: 0.55, fontSize: 26, bold: true, color: [NAVY, CYAN, RED][i] });
+  [['525 321', 'actions Disway nouvelles'], ['21,8 %', 'du capital pour les actionnaires de Disty'], ['+12,8 %', 'de prime sur le cours pour Disty']].forEach(([b, l], i) => {
+    txt(s, b, { x: 8.35, y: 2.1 + i * 1.07, w: 4.3, h: 0.55, fontSize: 26, bold: true, color: [NAVY, RED, CYAN][i] });
     txt(s, l, { x: 8.35, y: 2.62 + i * 1.07, w: 4.3, h: 0.35, fontSize: 13, color: GREY }); });
   await why(s, 'Même méthode (DCF), même date pour les deux sociétés. Disty reçoit 21,8 %, dans sa contribution à l’ensemble (19,8 à 23,9 %).');
-  await calc(s, '232,23 / 441,37 = 0,526 ≈ 10/19  ·  998 110 × 10/19 = 525 321 actions  ·  capital + 52,5 MDH (nominal 100 DH)  ·  prime de fusion = 231,8 − 52,5 = 179,3 MDH'); }
+  await calc(s, '232,23 / 441,37 = 0,526 ≈ 10/19  ·  998 110 × 10/19 = 525 321 actions  ·  525 321 / (1 885 762 + 525 321) = 21,8 %  ·  10/19 × 750 = 395 DH, soit +12,8 % sur 350'); }
 
 // ============ 05 APPROCHE, DUE DILIGENCE, NÉGOCIATION ============
 await divider(4);
 { const s = content(4, 'Une opération amicale et encadrée');
-  const cols = [[FA.FaHandshake, 'Approche', ['Contact avec le fondateur de Disty', 'Accord de confidentialité (NDA)', 'Lettre d’intention : exclusivité 3 mois'], NAVY], [FA.FaMagnifyingGlass, 'Due diligence', ['Stocks et créances (192 MDH)', 'Contrats avec les constructeurs', 'Fiscal et social'], CYAN], [FA.FaFileSignature, 'Négociation', ['Engagement du fondateur', 'Ajustement de la parité si passif caché', 'Clause de changement défavorable'], RED]];
+  const cols = [[FA.FaHandshake, 'Approche', ['Contact avec le fondateur de Disty', 'Accord de confidentialité (NDA)', 'Lettre d’intention : exclusivité 3 mois'], NAVY], [FA.FaMagnifyingGlass, 'Due diligence', ['Stocks et créances clients', 'Contrats avec les constructeurs', 'Fiscal et social'], CYAN], [FA.FaFileSignature, 'Négociation', ['Engagement du fondateur', 'Ajustement de la parité si passif caché', 'Clause de changement défavorable'], RED]];
   for (let i = 0; i < 3; i++) { const x = 0.5 + i * 4.18, c = cols[i]; A_(i);
     card(s, x, 1.95, 3.97, 3.45);
     await badge(s, c[0], x + 0.3, 2.15, 0.75, c[3]);
@@ -341,18 +340,6 @@ await divider(7);
   CUR = -1; mini(s); num(s); }
 
 // ============ ANNEXES (non présentées, en cas de question) ============
-{ const s = content(8, 'Disty grandit presque deux fois plus vite que Disway');
-  const cmp = [['Croissance du CA 2025', '+16,5 %', '+9,0 %'], ['Rentabilité des capitaux propres', '14,0 %', '12,4 %'], ['Chiffre d’affaires 2025', '638 MDH', '2 076 MDH']];
-  for (let i = 0; i < 3; i++) { const x = 0.5 + i * 4.18; A_(i);
-    card(s, x, 1.95, 3.97, 3.45);
-    txt(s, cmp[i][0], { x: x + 0.2, y: 2.1, w: 3.57, h: 0.5, fontSize: 15, bold: true, color: GREY, align: 'center' });
-    txt(s, cmp[i][1], { x: x + 0.2, y: 2.65, w: 3.57, h: 1.0, fontSize: 44, bold: true, color: RED, align: 'center', valign: 'middle' });
-    txt(s, 'Disty', { x: x + 0.2, y: 3.62, w: 3.57, h: 0.35, fontSize: 13, color: RED, align: 'center' });
-    txt(s, cmp[i][2], { x: x + 0.2, y: 4.15, w: 3.57, h: 0.65, fontSize: 26, bold: true, color: NAVY, align: 'center', valign: 'middle' });
-    txt(s, 'Disway', { x: x + 0.2, y: 4.8, w: 3.57, h: 0.35, fontSize: 13, color: GREY, align: 'center' }); }
-  await why(s, 'Même métier, marques complémentaires (Asus, Acer, Canon, NVIDIA) et une taille trois fois plus petite : la cible est compatible.');
-  await calc(s, 'Rentabilité = résultat net / capitaux propres : Disty 25,9 / 185 = 14,0 %  ·  Disway 85 / 685,9 = 12,4 %  ·  Sources : communiqués annuels 2025'); }
-
 { const s = content(8, 'Le taux d’actualisation de Disty : 9,5 %');
   const bx = [['Coût des capitaux propres', '10,85 %', 'Ke = 3,71 % + 0,77 × 6,7 % + 2 %', 'Taux sans risque + bêta × prime de marché + prime de taille'], ['Coût moyen pondéré du capital', '9,50 %', 'CMPC = 80 % × 10,85 % + 20 % × 4,08 %', 'Poids des fonds propres et de la dette, dette après impôt'], ['Croissance à l’infini', '2 %', 'g = 2 %', 'Inflation (≈ 1 %) + croissance réelle prudente']];
   for (let i = 0; i < 3; i++) { const x = 0.5 + i * 4.18; A_(i);
