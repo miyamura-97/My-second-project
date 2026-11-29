@@ -48,6 +48,7 @@ const SECTIONS = [
   ['06', 'Closing et réglementation', FA.FaGavel],
   ['07', 'Intégration post-fusion', FA.FaPuzzlePiece],
   ['08', 'Décision et recommandation', FA.FaFlagCheckered],
+  ['A', 'Annexe – à montrer si le professeur pose la question', FA.FaCircleQuestion],
 ];
 function content(sec, title) {
   const s = newSlide(); s.background = { color: BG };
@@ -121,8 +122,7 @@ await divider(0);
   txt(s, 'chiffre d’affaires au Maroc en 2025 (−7 % au 1er semestre 2026)', { x: 7.9, y: 2.95, w: 4.9, h: 0.6, fontSize: 15 });
   A_(2); txt(s, '+63 %', { x: 7.9, y: 3.75, w: 4.9, h: 1.0, fontSize: 58, bold: true, color: NAVY });
   txt(s, 'chiffre d’affaires à l’international en 2025', { x: 7.9, y: 4.75, w: 4.9, h: 0.5, fontSize: 15 });
-  await why(s, 'Le Maroc pèse encore 76 % du chiffre d’affaires : sans relance locale, la croissance repose sur un seul relais.');
-  await calc(s, 'International = 2 076 − 1 579 = 497 MDH (304 en 2024 → +63 %)  ·  Maroc : 1 579 / 1 601 − 1 = −1,4 %  ·  1 579 / 2 076 = 76 %  ·  Source : Disway, rapport annuel 2025'); }
+  await why(s, 'Le Maroc pèse encore 76 % du chiffre d’affaires : sans relance locale, la croissance repose sur un seul relais.'); }
 
 { const s = content(0, 'Cinq objectifs fixés avec le client');
   A_(0); s.addImage({ data: await icon(FA.FaBullseye, RED), x: 0.9, y: 2.0, w: 3.2, h: 3.2 });
@@ -131,8 +131,7 @@ await divider(0);
     s.addShape(pres.shapes.OVAL, { x: 5.0, y, w: 0.5, h: 0.5, fill: { color: [NAVY, CYAN, SLATE, RED, NAVY][i] }, line: { color: [NAVY, CYAN, SLATE, RED, NAVY][i] } });
     txt(s, String(i + 1), { x: 5.0, y, w: 0.5, h: 0.5, fontSize: 14, bold: true, color: WHITE, align: 'center', valign: 'middle' });
     txt(s, [{ text: t + '   ', options: { bold: true, color: INK } }, { text: d, options: { color: GREY } }], { x: 5.7, y, w: 7.1, h: 0.5, fontSize: 17, valign: 'middle' }); });
-  await why(s, 'Disway distribue 98 % de son bénéfice en dividendes : elle a peu de cash pour acheter, d’où l’objectif de dette limitée.');
-  await calc(s, 'Dividende 2025 = 44 DH × 1 885 762 actions = 83 MDH, pour un résultat net de 85 MDH → 98 %  ·  Objectifs chiffrés : hypothèses de mission'); }
+  await why(s, 'Disway distribue 98 % de son bénéfice en dividendes : elle a peu de cash pour acheter, d’où l’objectif de dette limitée.'); }
 
 { const s = content(0, 'Croissance interne ou externe ?');
   const cols = [['CROISSANCE INTERNE', NAVY, FA.FaSeedling, [['275 MDH', 'de capitaux à mobiliser'], ['3 à 5,5 ans', 'pour ajouter +638 MDH de CA']], 'Peu risquée, mais lente'], ['CROISSANCE EXTERNE', RED, FA.FaCodeMerge, [['Immédiat', '+638 MDH de CA dès le closing'], ['Synergies', 'achats, logistique, support']], 'Rapide, mais il faut payer le bon prix']];
@@ -143,8 +142,7 @@ await divider(0);
     txt(s, c[0], { x: x + 1.0, y: 1.95, w: 4.8, h: 0.75, fontSize: 17, bold: true, color: WHITE, charSpacing: 2, valign: 'middle' });
     c[3].forEach(([b, l], j) => { txt(s, b, { x: x + 0.4 + j * 2.85, y: 2.95, w: 2.7, h: 0.8, fontSize: 32, bold: true, color: c[1] }); txt(s, l, { x: x + 0.4 + j * 2.85, y: 3.75, w: 2.6, h: 0.7, fontSize: 14, color: GREY }); });
     txt(s, c[4], { x: x + 0.4, y: 4.7, w: 5.3, h: 0.45, fontSize: 15, bold: true }); }
-  await why(s, 'La croissance interne seule est trop lente pour relancer le Maroc : nous étudions donc une cible.');
-  await calc(s, 'Capitaux employés de Disway = (685,9 + 208,6) / 2 076 = 43 % du CA → 43 % × 638 = 275 MDH  ·  Durée = ln(2 714 / 2 076) / ln(1,09) = 3,1 ans (5,5 ans à 5 %)'); }
+  await why(s, 'La croissance interne seule est trop lente pour relancer le Maroc : nous étudions donc une cible.'); }
 
 // ============ 02 RECHERCHE ET ANALYSE DES CIBLES ============
 await divider(1);
@@ -159,20 +157,8 @@ await divider(1);
     txt(s, r[0], { x: 0.8, y, w: 3.4, h: 0.5, fontSize: 15, bold: i === 0, valign: 'middle' });
     [1, 2, 3].forEach(j => txt(s, r[j] ? '✓' : '✗', { x: xs[j], y, w: ws[j], h: 0.5, fontSize: 20, bold: true, color: r[j] ? GREEN : RED, align: 'center', valign: 'middle' }));
     txt(s, r[4], { x: xs[4], y, w: ws[4], h: 0.5, fontSize: 15, bold: true, color: i === 0 ? RED : GREY, align: 'center', valign: 'middle' }); });
-  await why(s, 'Disty est la seule cible qui fait le même métier, sans concurrencer les clients de Disway, avec des comptes publics.');
-  await calc(s, 'Microdata est un intégrateur, donc un client des distributeurs  ·  La cible ouest-africaine n’est pas cotée  ·  Disty et Disway n’ont aucun lien capitalistique'); }
+  await why(s, 'Disty est la seule cible qui fait le même métier, sans concurrencer les clients de Disway, avec des comptes publics.'); }
 
-{ const s = content(1, 'Disty grandit presque deux fois plus vite que Disway');
-  const cmp = [['Croissance du CA 2025', '+16,5 %', '+9,0 %'], ['Rentabilité des capitaux propres', '14,0 %', '12,4 %'], ['Chiffre d’affaires 2025', '638 MDH', '2 076 MDH']];
-  for (let i = 0; i < 3; i++) { const x = 0.5 + i * 4.18; A_(i);
-    card(s, x, 1.95, 3.97, 3.45);
-    txt(s, cmp[i][0], { x: x + 0.2, y: 2.1, w: 3.57, h: 0.5, fontSize: 15, bold: true, color: GREY, align: 'center' });
-    txt(s, cmp[i][1], { x: x + 0.2, y: 2.65, w: 3.57, h: 1.0, fontSize: 44, bold: true, color: RED, align: 'center', valign: 'middle' });
-    txt(s, 'Disty', { x: x + 0.2, y: 3.62, w: 3.57, h: 0.35, fontSize: 13, color: RED, align: 'center' });
-    txt(s, cmp[i][2], { x: x + 0.2, y: 4.15, w: 3.57, h: 0.65, fontSize: 26, bold: true, color: NAVY, align: 'center', valign: 'middle' });
-    txt(s, 'Disway', { x: x + 0.2, y: 4.8, w: 3.57, h: 0.35, fontSize: 13, color: GREY, align: 'center' }); }
-  await why(s, 'Même métier, marques complémentaires (Asus, Acer, Canon, NVIDIA) et une taille trois fois plus petite : la cible est compatible.');
-  await calc(s, 'Rentabilité = résultat net / capitaux propres : Disty 25,9 / 185 = 14,0 %  ·  Disway 85 / 685,9 = 12,4 %  ·  Sources : communiqués annuels 2025'); }
 
 { const s = content(1, 'Les synergies : environ 6,5 MDH par an');
   A_(0); s.addShape(pres.shapes.OVAL, { x: 0.8, y: 1.95, w: 3.4, h: 3.4, fill: { color: RED }, line: { color: RED } });
@@ -182,24 +168,12 @@ await divider(1);
   const fam = [[FA.FaTruckFast, 'Opérationnelles', '+' + f(r4.achats + r4.logistique, 1), 'meilleurs prix d’achat et logistique commune'], [FA.FaSitemap, 'Organisationnelles', '+' + f(r4.structure, 1), 'une seule cotation, un audit, un système informatique'], [FA.FaPiggyBank, 'Financières', '+' + f(r4.financieres, 1), 'financement du stock à un taux plus bas'], [FA.FaStore, 'Commerciales', f(r4.revenus + r4.dyssyn, 1), 'ventes en Afrique, moins les clients perdus']];
   for (let i = 0; i < 4; i++) { const y = 1.95 + i * 0.86; A_(1 + i);
     await badge(s, fam[i][0], 4.75, y + 0.05, 0.6, [NAVY, CYAN, SLATE, RED][i]);
-    txt(s, fam[i][1], { x: 5.55, y, w: 3.0, h: 0.4, fontSize: 16, bold: true });
-    txt(s, fam[i][3], { x: 5.55, y: y + 0.38, w: 5.3, h: 0.35, fontSize: 13, color: GREY });
+    txt(s, fam[i][1], { x: 5.55, y, w: 4.5, h: 0.7, fontSize: 18, bold: true, valign: 'middle' });
     txt(s, fam[i][2] + ' MDH/an', { x: 10.6, y, w: 2.2, h: 0.7, fontSize: 20, bold: true, color: [NAVY, CYAN, SLATE, RED][i], align: 'right', valign: 'middle' }); }
-  await why(s, 'Chiffrage volontairement prudent : surestimer les synergies est l’une des premières causes d’échec des fusions.');
-  await calc(s, 'Achats 0,3 % × 919 = 2,8 + logistique 1,5 + support 2,0 + financement 0,95 + Afrique 0,9 − clients perdus 1,7 = 6,45 MDH/an → actualisés à 9,5 % = 64 MDH'); }
+  await why(s, 'Chiffrage volontairement prudent : surestimer les synergies est l’une des premières causes d’échec des fusions.'); }
 
 // ============ 03 ÉVALUATION ============
 await divider(2);
-{ const s = content(2, 'Le taux d’actualisation de Disty : 9,5 %');
-  const bx = [['Coût des capitaux propres', '10,85 %', 'Ke = 3,71 % + 0,77 × 6,7 % + 2 %', 'Taux sans risque + bêta × prime de marché + prime de taille'], ['Coût moyen pondéré du capital', '9,50 %', 'CMPC = 80 % × 10,85 % + 20 % × 4,08 %', 'Poids des fonds propres et de la dette, dette après impôt'], ['Croissance à l’infini', '2 %', 'g = 2 %', 'Inflation (≈ 1 %) + croissance réelle prudente']];
-  for (let i = 0; i < 3; i++) { const x = 0.5 + i * 4.18; A_(i);
-    card(s, x, 1.95, 3.97, 3.45);
-    txt(s, bx[i][0], { x: x + 0.25, y: 2.1, w: 3.5, h: 0.5, fontSize: 15, bold: true, color: GREY });
-    txt(s, bx[i][1], { x: x + 0.25, y: 2.65, w: 3.5, h: 1.0, fontSize: 46, bold: true, color: [NAVY, RED, CYAN][i], valign: 'middle' });
-    txt(s, bx[i][2], { x: x + 0.25, y: 3.8, w: 3.55, h: 0.45, fontSize: 14, bold: true });
-    txt(s, bx[i][3], { x: x + 0.25, y: 4.3, w: 3.5, h: 0.9, fontSize: 13, color: GREY }); }
-  await why(s, 'Prime de taille de 2 % : Disty est une petite société, cotée sur le marché alternatif, donc peu liquide.');
-  await calc(s, 'Bons du Trésor 10 ans 3,71 % (nov. 2026)  ·  prime de risque 6,7 % (AGR)  ·  bêta 0,64 désendetté (Damodaran) → 0,77  ·  dette à 5,10 % × (1 − 20 % d’IS) = 4,08 %'); }
 
 { const s = content(2, 'Toutes les méthodes placent Disty sous son cours de bourse');
   A_(0); card(s, 0.5, 1.95, 12.33, 3.45);
@@ -212,8 +186,7 @@ await divider(2);
     txt(s, lo === hi ? f(lo, 0) + ' DH' : f(lo, 0) + ' – ' + f(hi, 0) + ' DH', { x: sx(hi) + 0.12, y, w: 1.8, h: 0.45, fontSize: 13, bold: true, color: c === RED ? RED : INK, valign: 'middle' }); });
   A_(6); s.addShape(pres.shapes.LINE, { x: sx(350), y: yT - 0.1, w: 0, h: 5 * rh + 0.1, line: { color: GREEN, width: 2.5 } });
   txt(s, 'Cours : 350 DH', { x: sx(350) - 0.9, y: yT + 5 * rh, w: 1.8, h: 0.35, fontSize: 13, bold: true, color: GREEN, align: 'center' });
-  await why(s, 'Le marché paie déjà une prime : Disty vaut en bourse 11,9 fois son EBITDA, contre 9,4 fois pour les distributeurs comparables.');
-  await calc(s, 'ANCC = 185 − 19,5 (dividende) − 3,8 (créances) = 161,7 MDH  ·  Rendement = 25,9 / 10,85 %  ·  Multiples = 9,4 × 38,1 − 86,4 − 19,5  ·  ÷ 998 110 actions'); }
+  await why(s, 'Le marché paie déjà une prime : Disty vaut en bourse 11,9 fois son EBITDA, contre 9,4 fois pour les distributeurs comparables.'); }
 
 { const s = content(2, 'Méthode retenue : le DCF');
   A_(0); card(s, 0.5, 1.95, 12.33, 3.45);
@@ -223,8 +196,7 @@ await divider(2);
   rows.forEach((r, i) => { const y = 2.55 + i * 0.55; A_(1 + i);
     if (i === 2) rect(s, 0.6, y - 0.03, 12.13, 0.5, RED2);
     r.forEach((t, j) => txt(s, t, { x: xs[j], y, w: ws[j], h: 0.45, fontSize: j === 2 && t.length < 3 ? 18 : 14, bold: j === 0 || i === 2 || j === 2, color: j === 2 ? (t === '✓' ? GREEN : (t === '✗' ? RED : GREY)) : INK, align: j === 1 || j === 2 ? 'center' : 'left', valign: 'middle' })); });
-  await why(s, 'Disway veut le contrôle : elle achète des flux futurs. Nous ne prenons pas la méthode la plus haute : le DCF donne moins que les multiples.');
-  await calc(s, 'Les multiples servent de contrôle de cohérence : 253 DH, proche du DCF (232 DH)'); }
+  await why(s, 'Disway veut le contrôle : elle achète des flux futurs. Nous ne prenons pas la méthode la plus haute : le DCF donne moins que les multiples.'); }
 
 { const s = content(2, 'DCF : Disty vaut 232 DH par action');
   A_(0); card(s, 0.5, 1.95, 7.9, 3.45);
@@ -289,8 +261,7 @@ await divider(4);
     await badge(s, c[0], x + 0.3, 2.15, 0.75, c[3]);
     txt(s, c[1], { x: x + 1.2, y: 2.2, w: 2.6, h: 0.65, fontSize: 20, bold: true, color: c[3], valign: 'middle' });
     txt(s, c[2].map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < 2 } })), { x: x + 0.3, y: 3.15, w: 3.5, h: 2.1, fontSize: 15, paraSpaceAfter: 8 }); }
-  await why(s, 'La valeur de Disty repose sur son fondateur et ses équipes : une offre hostile risquerait de les faire partir.');
-  await calc(s, 'Les deux sociétés sont concurrentes : les prix et les marges ne sont vus que par des conseils externes (« clean team »)'); }
+  await why(s, 'La valeur de Disty repose sur son fondateur et ses équipes : une offre hostile risquerait de les faire partir.'); }
 
 // ============ 06 CLOSING ET RÉGLEMENTATION ============
 await divider(5);
@@ -306,8 +277,7 @@ await divider(5);
   cs.forEach((t, i) => { const x = 0.5 + i * 3.1;
     card(s, x, 4.45, 2.95, 0.95);
     txt(s, t, { x: x + 0.2, y: 4.45, w: 2.55, h: 0.95, fontSize: 13, bold: true, color: i === 0 ? RED : INK, valign: 'middle' }); });
-  await why(s, 'La notification est obligatoire : le chiffre d’affaires cumulé au Maroc (≈ 2,2 Md DH) dépasse le seuil de 400 MDH.');
-  await calc(s, 'Décret 2-23-273 : CA mondial cumulé > 1,2 Md DH (ici 2,7) ou CA Maroc > 400 MDH avec deux parties > 50 MDH  ·  Examen : 60 jours, puis 90 jours'); }
+  await why(s, 'La notification est obligatoire : le chiffre d’affaires cumulé au Maroc (≈ 2,2 Md DH) dépasse le seuil de 400 MDH.'); }
 
 // ============ 07 INTÉGRATION ============
 await divider(6);
@@ -321,19 +291,8 @@ await divider(6);
   A_(2); card(s, 8.86, 1.95, 3.97, 3.45);
   txt(s, 'INDICATEURS SUIVIS', { x: 9.1, y: 2.1, w: 3.5, h: 0.4, fontSize: 12, bold: true, color: RED, charSpacing: 2 });
   [['≥ 5 MDH', 'de synergies par an'], ['≥ 97 %', 'du CA de Disty conservé'], ['< 2,5 fois', 'dette nette / EBITDA']].forEach(([b, l], i) => { txt(s, b, { x: 9.1, y: 2.55 + i * 0.92, w: 3.5, h: 0.5, fontSize: 22, bold: true, color: [CYAN, NAVY, SLATE][i] }); txt(s, l, { x: 9.1, y: 3.02 + i * 0.92, w: 3.5, h: 0.35, fontSize: 13, color: GREY }); });
-  await why(s, 'Garder deux marques rassure les constructeurs, qui veulent deux distributeurs, et le Conseil de la Concurrence.');
-  await calc(s, 'Plan des 100 jours : garder les 15 personnes clés, rencontrer chaque constructeur, logistique commune, un seul système informatique'); }
+  await why(s, 'Garder deux marques rassure les constructeurs, qui veulent deux distributeurs, et le Conseil de la Concurrence.'); }
 
-{ const s = content(6, 'Éviter les causes classiques d’échec');
-  A_(0); card(s, 0.5, 1.95, 12.33, 3.45);
-  const rk = [['Le Conseil de la Concurrence impose des conditions', 'Élevé', 'Proposer d’emblée deux réseaux commerciaux distincts'], ['Un constructeur refuse un distributeur unique', 'Moyen', 'Accord préalable des constructeurs (condition suspensive)'], ['Le fondateur et les commerciaux partent', 'Moyen', 'Conservation des actions, rôle de direction, non-concurrence'], ['Les synergies sont surestimées', 'Faible', 'Chiffrage prudent : la fusion reste neutre sans synergies']];
-  [['Risque', 0.8, 4.6], ['Niveau', 5.5, 1.3], ['Parade', 7.0, 5.6]].forEach(([h, x, w]) => txt(s, h, { x, y: 2.05, w, h: 0.45, fontSize: 13, bold: true, color: GREY, valign: 'middle', align: h === 'Niveau' ? 'center' : 'left' }));
-  rk.forEach((r, i) => { const y = 2.6 + i * 0.68; A_(1 + i);
-    txt(s, r[0], { x: 0.8, y, w: 4.6, h: 0.55, fontSize: 14, bold: true, valign: 'middle' });
-    txt(s, r[1], { x: 5.5, y, w: 1.3, h: 0.55, fontSize: 14, bold: true, color: r[1] === 'Élevé' ? RED : (r[1] === 'Moyen' ? 'C77700' : GREEN), align: 'center', valign: 'middle' });
-    txt(s, r[2], { x: 7.0, y, w: 5.6, h: 0.55, fontSize: 14, valign: 'middle' }); });
-  await why(s, 'Environ 70 % des fusions échouent, surtout à cause de la culture, de synergies surestimées ou d’une intégration ratée.');
-  await calc(s, 'Sans synergies, la fusion en actions reste neutre (≈ 0 MDH) ; le rachat en cash détruirait alors 167 MDH (399 − 232)'); }
 
 // ============ 08 DÉCISION ============
 await divider(7);
@@ -350,8 +309,7 @@ await divider(7);
   A_(2); rect(s, 0.8, 4.78, 11.7, 0.03, LINE);
   txt(s, 'Score pondéré (sur 5)', { x: 0.8, y: 4.85, w: 3.7, h: 0.45, fontSize: 15, bold: true, valign: 'middle' });
   tot.forEach((t, j) => txt(s, f(t, 2), { x: xs[j] - 0.1, y: 4.85, w: 2.0, h: 0.45, fontSize: 22, bold: true, color: j === 3 ? RED : INK, align: 'center', valign: 'middle' }));
-  await why(s, 'C’est la seule option qui crée de la valeur tout en gardant une dette faible ; la croissance interne est sûre mais trop lente.');
-  await calc(s, 'Score = somme (poids × note sur 5)  ·  Fusion = 0,30 × 4 + 0,20 × 4 + 0,20 × 5 + 0,15 × 3 + 0,15 × 2 = 3,75'); }
+  await why(s, 'C’est la seule option qui crée de la valeur tout en gardant une dette faible ; la croissance interne est sûre mais trop lente.'); }
 
 { const s = newSlide(); s.background = { color: BG };
   A_(0); rect(s, 0, 0, 5.1, 7.5, RED);
@@ -379,6 +337,41 @@ await divider(7);
     txt(s, t, { x: x + 0.3, y: 2.1, w: 3.4, h: 0.45, fontSize: 18, bold: true, color: [RED, NAVY, CYAN][i] });
     txt(s, items.map((it, j) => ({ text: it, options: { bullet: true, breakLine: j < items.length - 1 } })), { x: x + 0.3, y: 2.7, w: 3.4, h: 3.9, fontSize: 13, paraSpaceAfter: 8 }); });
   CUR = -1; mini(s); num(s); }
+
+// ============ ANNEXES (non présentées, en cas de question) ============
+{ const s = content(8, 'Disty grandit presque deux fois plus vite que Disway');
+  const cmp = [['Croissance du CA 2025', '+16,5 %', '+9,0 %'], ['Rentabilité des capitaux propres', '14,0 %', '12,4 %'], ['Chiffre d’affaires 2025', '638 MDH', '2 076 MDH']];
+  for (let i = 0; i < 3; i++) { const x = 0.5 + i * 4.18; A_(i);
+    card(s, x, 1.95, 3.97, 3.45);
+    txt(s, cmp[i][0], { x: x + 0.2, y: 2.1, w: 3.57, h: 0.5, fontSize: 15, bold: true, color: GREY, align: 'center' });
+    txt(s, cmp[i][1], { x: x + 0.2, y: 2.65, w: 3.57, h: 1.0, fontSize: 44, bold: true, color: RED, align: 'center', valign: 'middle' });
+    txt(s, 'Disty', { x: x + 0.2, y: 3.62, w: 3.57, h: 0.35, fontSize: 13, color: RED, align: 'center' });
+    txt(s, cmp[i][2], { x: x + 0.2, y: 4.15, w: 3.57, h: 0.65, fontSize: 26, bold: true, color: NAVY, align: 'center', valign: 'middle' });
+    txt(s, 'Disway', { x: x + 0.2, y: 4.8, w: 3.57, h: 0.35, fontSize: 13, color: GREY, align: 'center' }); }
+  await why(s, 'Même métier, marques complémentaires (Asus, Acer, Canon, NVIDIA) et une taille trois fois plus petite : la cible est compatible.');
+  await calc(s, 'Rentabilité = résultat net / capitaux propres : Disty 25,9 / 185 = 14,0 %  ·  Disway 85 / 685,9 = 12,4 %  ·  Sources : communiqués annuels 2025'); }
+
+{ const s = content(8, 'Le taux d’actualisation de Disty : 9,5 %');
+  const bx = [['Coût des capitaux propres', '10,85 %', 'Ke = 3,71 % + 0,77 × 6,7 % + 2 %', 'Taux sans risque + bêta × prime de marché + prime de taille'], ['Coût moyen pondéré du capital', '9,50 %', 'CMPC = 80 % × 10,85 % + 20 % × 4,08 %', 'Poids des fonds propres et de la dette, dette après impôt'], ['Croissance à l’infini', '2 %', 'g = 2 %', 'Inflation (≈ 1 %) + croissance réelle prudente']];
+  for (let i = 0; i < 3; i++) { const x = 0.5 + i * 4.18; A_(i);
+    card(s, x, 1.95, 3.97, 3.45);
+    txt(s, bx[i][0], { x: x + 0.25, y: 2.1, w: 3.5, h: 0.5, fontSize: 15, bold: true, color: GREY });
+    txt(s, bx[i][1], { x: x + 0.25, y: 2.65, w: 3.5, h: 1.0, fontSize: 46, bold: true, color: [NAVY, RED, CYAN][i], valign: 'middle' });
+    txt(s, bx[i][2], { x: x + 0.25, y: 3.8, w: 3.55, h: 0.45, fontSize: 14, bold: true });
+    txt(s, bx[i][3], { x: x + 0.25, y: 4.3, w: 3.5, h: 0.9, fontSize: 13, color: GREY }); }
+  await why(s, 'Prime de taille de 2 % : Disty est une petite société, cotée sur le marché alternatif, donc peu liquide.');
+  await calc(s, 'Bons du Trésor 10 ans 3,71 % (nov. 2026)  ·  prime de risque 6,7 % (AGR)  ·  bêta 0,64 désendetté (Damodaran) → 0,77  ·  dette à 5,10 % × (1 − 20 % d’IS) = 4,08 %'); }
+
+{ const s = content(8, 'Éviter les causes classiques d’échec');
+  A_(0); card(s, 0.5, 1.95, 12.33, 3.45);
+  const rk = [['Le Conseil de la Concurrence impose des conditions', 'Élevé', 'Proposer d’emblée deux réseaux commerciaux distincts'], ['Un constructeur refuse un distributeur unique', 'Moyen', 'Accord préalable des constructeurs (condition suspensive)'], ['Le fondateur et les commerciaux partent', 'Moyen', 'Conservation des actions, rôle de direction, non-concurrence'], ['Les synergies sont surestimées', 'Faible', 'Chiffrage prudent : la fusion reste neutre sans synergies']];
+  [['Risque', 0.8, 4.6], ['Niveau', 5.5, 1.3], ['Parade', 7.0, 5.6]].forEach(([h, x, w]) => txt(s, h, { x, y: 2.05, w, h: 0.45, fontSize: 13, bold: true, color: GREY, valign: 'middle', align: h === 'Niveau' ? 'center' : 'left' }));
+  rk.forEach((r, i) => { const y = 2.6 + i * 0.68; A_(1 + i);
+    txt(s, r[0], { x: 0.8, y, w: 4.6, h: 0.55, fontSize: 14, bold: true, valign: 'middle' });
+    txt(s, r[1], { x: 5.5, y, w: 1.3, h: 0.55, fontSize: 14, bold: true, color: r[1] === 'Élevé' ? RED : (r[1] === 'Moyen' ? 'C77700' : GREEN), align: 'center', valign: 'middle' });
+    txt(s, r[2], { x: 7.0, y, w: 5.6, h: 0.55, fontSize: 14, valign: 'middle' }); });
+  await why(s, 'Environ 70 % des fusions échouent, surtout à cause de la culture, de synergies surestimées ou d’une intégration ratée.');
+  await calc(s, 'Sans synergies, la fusion en actions reste neutre (≈ 0 MDH) ; le rachat en cash détruirait alors 167 MDH (399 − 232)'); }
 
 await pres.writeFile({ fileName: path.join(__dirname, '..', 'Presentation_Disway_Disty.pptx') });
 console.log('ok', N);
