@@ -45,7 +45,6 @@ function content({ kicker, title, step, src }) {
   txt(s, kicker.toUpperCase(), { x: 1.38, y: 0.34, w: 5.6, h: 0.34, fontSize: 11, bold: true, color: BLUE, charSpacing: 3, valign: 'middle' });
   txt(s, title, { x: 0.6, y: 0.76, w: 12.1, h: 0.85, fontSize: 29, bold: true, color: NAVY, valign: 'middle' });
   logo(s, false, 0.6, 7.0, 0.27);
-  if (src) txt(s, src, { x: 1.75, y: 7.02, w: 10.3, h: 0.27, fontSize: 9, color: MUTED, valign: 'middle' });
   txt(s, String(N).padStart(2, '0'), { x: 12.25, y: 7.0, w: 0.55, h: 0.3, fontSize: 10, bold: true, color: MUTED, align: 'right', valign: 'middle' });
   return s;
 }
@@ -54,37 +53,37 @@ function card(s, x, y, w, h, fill = WHITE) { s.addShape(pres.shapes.ROUNDED_RECT
 async function badge(s, Comp, x, y, d, bg) { s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: bg }, line: { color: bg } }); s.addImage({ data: await icon(Comp), x: x + d * 0.25, y: y + d * 0.25, w: d * 0.5, h: d * 0.5 }); }
 async function divider(num, title, sub, Comp, notes) {
   const s = dark();
-  A_(0); s.addShape(pres.shapes.OVAL, { x: 1.0, y: 2.25, w: 1.6, h: 1.6, fill: { color: NAVY, transparency: 100 }, line: { color: WHITE, width: 2.5 } });
-  s.addImage({ data: await icon(Comp), x: 1.45, y: 2.7, w: 0.7, h: 0.7 });
-  A_(1); txt(s, num, { x: 3.0, y: 2.05, w: 3, h: 0.6, fontSize: 22, bold: true, color: BLUE });
-  txt(s, title.toUpperCase(), { x: 3.0, y: 2.6, w: 9.5, h: 1.0, fontSize: 44, bold: true, color: WHITE, valign: 'middle' });
-  A_(2); txt(s, sub, { x: 3.0, y: 3.6, w: 9, h: 0.5, fontSize: 17, color: SOFT });
-  [BLUE, RED, WHITE].forEach((c, i) => s.addShape(i === 1 ? pres.shapes.RECTANGLE : pres.shapes.OVAL, { x: 3.05 + i * 0.32, y: 4.35, w: 0.18, h: 0.18, fill: { color: c }, line: { color: c } }));
-  CUR = -1; logo(s, true, 0.6, 6.85, 0.36);
-  txt(s, String(N).padStart(2, '0'), { x: 12.25, y: 7.0, w: 0.55, h: 0.3, fontSize: 10, bold: true, color: SOFT, align: 'right' });
+  A_(0); txt(s, num, { x: 0.9, y: 1.55, w: 4, h: 1.0, fontSize: 54, bold: true, color: BLUE });
+  A_(1); txt(s, title.toUpperCase(), { x: 0.9, y: 2.55, w: 11.6, h: 2.9, fontSize: 88, bold: true, color: WHITE, valign: 'middle' });
+  CUR = -1; [[11.3, 2.3, 2.6, RED, 0], [12.6, 4.6, 2.0, BLUE, 1], [10.4, 5.4, 1.3, WHITE, 1]].forEach(([cx, cy, d, c, ol]) => s.addShape(pres.shapes.RECTANGLE, { x: cx - d / 2, y: cy - d / 2, w: d, h: d, rotate: 45, fill: ol ? { color: NAVY, transparency: 100 } : { color: c }, line: { color: c, width: 2.5 } }));
+  A_(2); [BLUE, RED, WHITE].forEach((c, i) => s.addShape(i === 1 ? pres.shapes.RECTANGLE : pres.shapes.OVAL, { x: 0.95 + i * 0.4, y: 5.75, w: 0.22, h: 0.22, fill: { color: c }, line: { color: c } }));
+  CUR = -1; logo(s, true, 0.9, 6.75, 0.36);
   s.addNotes(notes);
 }
 const CH = { catAxisLabelColor: MUTED, valAxisLabelColor: MUTED, catAxisLabelFontFace: F, valAxisLabelFontFace: F, dataLabelFontFace: F, catAxisLabelFontSize: 11, dataLabelFontSize: 11, valGridLine: { style: 'none' }, catGridLine: { style: 'none' }, catAxisLineShow: false, valAxisHidden: true, dataLabelColor: INK };
 
 (async () => {
-// ===== 01 COUVERTURE =====
-{ const s = dark();
-  logo(s, true, 0.7, 0.6, 0.55);
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.7, y: 1.75, w: 4.6, h: 0.42, rectRadius: 0.21, fill: { color: NAVY, transparency: 100 }, line: { color: SOFT, width: 1 } });
-  txt(s, 'ENCG CASABLANCA · OPTION CAC · FUSIONS & ACQUISITIONS', { x: 0.7, y: 1.75, w: 4.6, h: 0.42, fontSize: 10.5, bold: true, color: SOFT, align: 'center', valign: 'middle', charSpacing: 1 });
-  A_(0); txt(s, 'CROÎTRE SEUL, ACHETER OU FUSIONNER ?', { x: 0.7, y: 2.45, w: 7.6, h: 1.9, fontSize: 44, bold: true, color: WHITE, valign: 'middle' });
-  A_(1); txt(s, [{ text: 'Disway × Disty Technologies', options: { bold: true, color: BLUE, breakLine: true } }, { text: 'Étude stratégique de croissance interne ou externe', options: { color: SOFT } }], { x: 0.7, y: 4.45, w: 7.5, h: 0.9, fontSize: 19 });
-  A_(2); s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.7, y: 5.65, w: 3.3, h: 0.5, rectRadius: 0.25, fill: { color: RED }, line: { color: RED } });
-  txt(s, 'Données au 29 novembre 2026', { x: 0.7, y: 5.65, w: 3.3, h: 0.5, fontSize: 12.5, bold: true, color: WHITE, align: 'center', valign: 'middle' });
-  txt(s, 'Cabinet de conseil en stratégie & finance · Présenté par : ……………………', { x: 0.7, y: 6.7, w: 8, h: 0.35, fontSize: 12, color: SOFT });
-  s.addNotes('[0:25] Bonjour à tous. Nous jouons le rôle d’un cabinet de conseil mandaté par Disway, le premier distributeur informatique du Maroc. Sa question : faut-il grandir seul, acheter un concurrent ou fusionner avec lui ? Nous avons appliqué le processus du cours à un cas réel, un rapprochement avec Disty Technologies, et la réponse n’est pas celle qu’on attend.'); }
+// ===== 01 COUVERTURE (fond blanc, losanges aux couleurs des deux logos) =====
+{ const s = (CUR = -1, wrap(pres.addSlide())); N++; s.background = { color: WHITE };
+  const dia = (cx, cy, d, color, o = {}) => s.addShape(pres.shapes.RECTANGLE, { x: cx - d / 2, y: cy - d / 2, w: d, h: d, rotate: 45, fill: o.outline ? { color: WHITE, transparency: 100 } : { color, transparency: o.t || 0 }, line: o.outline ? { color, width: 2.5 } : { color, transparency: o.t || 0 } });
+  A_(0);
+  dia(11.2, 2.0, 3.3, NAVY); dia(9.1, 4.6, 2.6, RED); dia(12.6, 5.6, 2.8, 'E9EEF5');
+  dia(11.0, 6.9, 1.6, BLUE); dia(8.3, 1.1, 1.2, 'E9EEF5'); dia(13.2, 0.2, 1.4, BLUE, { outline: true }); dia(7.6, 6.6, 1.0, NAVY, { outline: true });
+  A_(1);
+  logo(s, false, 0.8, 0.75, 0.62);
+  txt(s, '×', { x: 3.15, y: 0.55, w: 0.7, h: 0.9, fontSize: 34, color: MUTED, align: 'center', valign: 'middle' });
+  s.addImage({ path: A('disty_color.png'), x: 4.0, y: 0.62, w: 2.35, h: 2.35 * 119 / 319 });
+  A_(2);
+  txt(s, [{ text: 'CROÎTRE SEUL,', options: { breakLine: true } }, { text: 'ACHETER OU', options: { breakLine: true } }, { text: 'FUSIONNER ?', options: { color: RED } }], { x: 0.8, y: 2.35, w: 7.2, h: 3.6, fontSize: 58, bold: true, color: NAVY, valign: 'middle', lineSpacingMultiple: 0.95 });
+  [BLUE, RED, NAVY].forEach((c, i) => s.addShape(i === 1 ? pres.shapes.RECTANGLE : pres.shapes.OVAL, { x: 0.85 + i * 0.32, y: 6.3, w: 0.18, h: 0.18, fill: { color: c }, line: { color: c } }));
+  s.addNotes('[0:25] Bonjour à tous. Nous jouons le rôle d’un cabinet de conseil mandaté par Disway, le premier distributeur informatique du Maroc. Sa question : faut-il grandir seul, racheter son principal concurrent, Disty Technologies, ou fusionner avec lui ? La réponse n’est pas celle qu’on attend.'); }
 
 // ===== 02 SOMMAIRE (grille d'icônes) =====
 { const s = (CUR = -1, wrap(pres.addSlide())); N++; s.background = { color: BG };
   s.addImage({ path: A('circuit_light.png'), x: 7.6, y: 0, w: 5.733, h: 5.733 });
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 2.15, w: 13.333, h: 4.2, fill: { color: NAVY }, line: { color: NAVY } });
-  txt(s, 'SOMMAIRE', { x: 0.6, y: 0.5, w: 6, h: 0.35, fontSize: 11, bold: true, color: BLUE, charSpacing: 3 });
-  txt(s, 'Six étapes, dans l’ordre du processus du cours', { x: 0.6, y: 0.9, w: 12, h: 0.8, fontSize: 29, bold: true, color: NAVY, valign: 'middle' });
+  [BLUE, RED, NAVY].forEach((c, i) => s.addShape(i === 1 ? pres.shapes.RECTANGLE : pres.shapes.OVAL, { x: 0.6 + i * 0.24, y: 0.62, w: 0.16, h: 0.16, fill: { color: c }, line: { color: c } }));
+  txt(s, 'Sommaire', { x: 0.6, y: 0.9, w: 12, h: 0.9, fontSize: 40, bold: true, color: NAVY, valign: 'middle' });
   const items = [[FA.FaChessKnight, 'Planification stratégique', 'Diagnostic et objectifs'], [FA.FaBullseye, 'Recherche de cibles', 'Filtre et synergies'], [FA.FaCalculator, 'Évaluation', 'ANCC · VR · DCF · goodwill · multiples'], [FA.FaScaleBalanced, 'Structuration', 'Mode de paiement et parité'], [FA.FaHandshake, 'Approche et closing', 'DD, négociation, réglementation'], [FA.FaPuzzlePiece, 'Intégration', '100 jours, synergies, décision']];
   for (let i = 0; i < 6; i++) { const x = 0.6 + i * 2.05, y = 2.55; A_(i);
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 1.9, h: 3.4, rectRadius: 0.08, fill: { color: WHITE }, line: { color: WHITE }, shadow: SH() });
@@ -93,7 +92,7 @@ const CH = { catAxisLabelColor: MUTED, valAxisLabelColor: MUTED, catAxisLabelFon
     txt(s, items[i][1], { x: x + 0.12, y: y + 1.75, w: 1.66, h: 0.7, fontSize: 14, bold: true, color: NAVY, align: 'center', valign: 'middle' });
     txt(s, items[i][2], { x: x + 0.12, y: y + 2.45, w: 1.66, h: 0.8, fontSize: 11, color: MUTED, align: 'center' }); }
   CUR = -1; logo(s, false, 0.6, 7.0, 0.27); txt(s, '02', { x: 12.25, y: 7.0, w: 0.55, h: 0.3, fontSize: 10, bold: true, color: MUTED, align: 'right' });
-  s.addNotes('[0:20] Notre présentation suit les six étapes du processus du cours, sans en ajouter : planification stratégique, recherche de cibles, évaluation avec les cinq méthodes, structuration, approche et closing, puis intégration. Le bandeau en haut de chaque diapositive indique l’étape en cours.'); }
+  s.addNotes('[0:20] Notre démarche suit les six étapes d’une opération de fusion-acquisition : planification stratégique, recherche de cibles, évaluation, structuration, approche et closing, puis intégration. Le bandeau en haut de chaque diapositive indique où nous en sommes.'); }
 
 // ===== 03 SYNTHÈSE =====
 { const s = content({ kicker: 'Synthèse', title: 'La réponse en 30 secondes', src: 'Chiffres issus du rapport (parties 4 et 5).' });
@@ -107,7 +106,7 @@ const CH = { catAxisLabelColor: MUTED, valAxisLabelColor: MUTED, catAxisLabelFon
     txt(s, k[i][3], { x: x + 0.15, y: 5.35, w: 2.6, h: 0.45, fontSize: 15, color: MUTED, align: 'center' }); }
   s.addNotes('[0:35] Voici la conclusion d’entrée, avant de la démontrer. Disty vaut 232 dirhams par action selon notre DCF, alors qu’elle cote 350. La racheter en cash détruirait 103 millions de valeur. La fusionner en actions en crée 50 millions, avec une parité de 10 actions Disway pour 19 actions Disty.'); }
 
-await divider('01', 'Analyse stratégique', 'Le client, ses objectifs, les options et la cible', FA.FaChessKnight, '[0:05] Première partie : l’analyse stratégique.');
+await divider('01', 'Analyse\nstratégique', '', FA.FaChessKnight, '[0:05] Première partie : l’analyse stratégique.');
 
 // ===== MAROC =====
 { const s = content({ kicker: 'Étape 1 · Planification stratégique', title: 'Disway grandit à l’international… mais recule au Maroc', step: 0, src: 'Sources : Disway, RFA 2025 ; Boursenews. International = CA consolidé − CA Disway Maroc (calcul du cabinet).' });
@@ -184,12 +183,12 @@ await divider('01', 'Analyse stratégique', 'Le client, ses objectifs, les optio
     txt(s, (v >= 0 ? '+' : '') + f(v, 1) + ' MDH', { x, y, w: 3.7, h: 0.6, fontSize: 28, bold: true, color: c, align: al });
     txt(s, t, { x, y: y + 0.6, w: 3.7, h: 0.4, fontSize: 17, bold: true, align: al });
     txt(s, d, { x, y: y + 0.98, w: 3.7, h: 0.4, fontSize: 14, color: MUTED, align: al }); });
-  s.addNotes('[0:40] La roue présente les quatre familles de synergies du cours. Les plus importantes sont opérationnelles : de meilleures conditions d’achat et une logistique commune. Les synergies commerciales sont presque nulles, car nous avons intégré le risque que des constructeurs refusent de dépendre d’un seul distributeur. Au total, environ 6,5 millions par an, soit 64 millions de valeur actualisée. C’est volontairement prudent.'); }
+  s.addNotes('[0:40] La roue présente les quatre familles de synergies. Les plus importantes sont opérationnelles : de meilleures conditions d’achat et une logistique commune. Les synergies commerciales sont presque nulles, car nous avons intégré le risque que des constructeurs refusent de dépendre d’un seul distributeur. Au total, environ 6,5 millions par an, soit 64 millions de valeur actualisée. C’est volontairement prudent.'); }
 
-await divider('02', 'Évaluation', 'Les cinq méthodes du cours, et pourquoi nous retenons le DCF', FA.FaCalculator, '[0:05] Deuxième partie : l’évaluation de Disty.');
+await divider('02', 'Évaluation\nde la cible', '', FA.FaCalculator, '[0:05] Deuxième partie : l’évaluation de Disty.');
 
 // ===== FOOTBALL FIELD =====
-{ const s = content({ kicker: 'Étape 3 · Les 5 méthodes du cours', title: 'Toutes les méthodes placent Disty sous son cours de bourse', step: 2, src: 'Ke 10,85 % (BDT 3,71 % + β 0,77 × prime 6,7 % + 2 % taille) ; CMPC 9,50 % ; g = 2 %. Multiples : panel de 6 distributeurs IT (médiane 9,4x).' });
+{ const s = content({ kicker: 'Étape 3 · Évaluation', title: 'Toutes les méthodes placent Disty sous son cours de bourse', step: 2, src: 'Ke 10,85 % (BDT 3,71 % + β 0,77 × prime 6,7 % + 2 % taille) ; CMPC 9,50 % ; g = 2 %. Multiples : panel de 6 distributeurs IT (médiane 9,4x).' });
   A_(0); card(s, 0.6, 1.85, 12.13, 4.95);
   const X0 = 3.6, X1 = 12.2, V0 = 100, V1 = 420, sx = v => X0 + (v - V0) / (V1 - V0) * (X1 - X0);
   const rows = [['ANCC', R.ancc.vmi, R.ancc.vmi, NAVY2], ['Valeur de rendement', R.vr.sens['14%'] / D.shares * 1e6, R.vr.sens['10%'] / D.shares * 1e6, NAVY2], ['DCF (retenu)', R.dcf_scen.prudent, R.dcf_scen.optimiste, BLUE], ['Goodwill', R.goodwill.pa_5, R.goodwill.pa_perp, NAVY2], ['Multiples', R.multiples.res['prudent (Q1)'].pa, R.multiples.res['optimiste (Q3)'].pa, NAVY2]];
@@ -203,7 +202,7 @@ await divider('02', 'Évaluation', 'Les cinq méthodes du cours, et pourquoi nou
     else txt(s, lab, { x: sx(lo), y: y + 0.14, w: w - 0.12, h: 0.48, fontSize: 15, bold: true, color: WHITE, align: 'right', valign: 'middle' }); });
   const vline = (v, c, lab, dash) => { s.addShape(pres.shapes.LINE, { x: sx(v), y: yTop - 0.12, w: 0, h: rows.length * rh + 0.12, line: { color: c, width: 2.5, dashType: dash } }); txt(s, lab, { x: sx(v) - 0.75, y: 1.95, w: 1.5, h: 0.5, fontSize: 13, bold: true, color: c, align: 'center', valign: 'bottom' }); };
   A_(6); vline(350, AMBER, 'Cours\n350 DH', 'solid');
-  s.addNotes('[0:45] Troisième étape : l’évaluation, avec les cinq méthodes du cours, dans l’ordre. L’ANCC donne 162 dirhams : c’est un plancher, car un distributeur n’a presque pas d’actifs. Les quatre autres méthodes donnent entre 185 et 295 dirhams. La ligne orange est le cours : 350 dirhams. Aucune méthode n’y arrive : le marché paie déjà Disty plus cher que sa valeur intrinsèque.'); }
+  s.addNotes('[0:45] Troisième étape : l’évaluation, avec cinq méthodes. L’ANCC donne 162 dirhams : c’est un plancher, car un distributeur n’a presque pas d’actifs. Les quatre autres méthodes donnent entre 185 et 295 dirhams. La ligne orange est le cours : 350 dirhams. Aucune méthode n’y arrive : le marché paie déjà Disty plus cher que sa valeur intrinsèque.'); }
 
 // ===== POURQUOI DCF =====
 { const s = content({ kicker: 'Étape 3 · Choix de la méthode', title: 'Pourquoi nous retenons le DCF', step: 2, src: 'Les autres méthodes servent de contrôle : l’ANCC ignore les incorporels, la valeur de rendement suppose un bénéfice constant, le goodwill dépend de paramètres arbitraires.' });
@@ -228,7 +227,7 @@ await divider('02', 'Évaluation', 'Les cinq méthodes du cours, et pourquoi nou
   txt(s, 'fourchette 183 – 286 DH', { x: 8.9, y: 5.3, w: 3.73, h: 0.45, fontSize: 16, bold: true, color: BLUE, align: 'center' });
   s.addNotes('[0:40] Voici pourquoi le DCF est indispensable ici. En 2026, Disty dégage 32 millions de résultat, mais un free cash-flow quasi nul, car chaque dirham de croissance immobilise 42 centimes de BFR. En actualisant ces flux et la valeur terminale, on obtient 232 dirhams par action, dans une fourchette de 183 à 286 selon les scénarios.'); }
 
-await divider('03', 'Opération & décision', 'Mode de paiement, parité, mise en œuvre, recommandation', FA.FaHandshake, '[0:05] Troisième partie : l’opération et la décision.');
+await divider('03', 'Opération\n& décision', '', FA.FaHandshake, '[0:05] Troisième partie : l’opération et la décision.');
 
 // ===== CASH VS ACTIONS =====
 { const s = dark(); tracker(s, 3);
@@ -262,7 +261,7 @@ await divider('03', 'Opération & décision', 'Mode de paiement, parité, mise e
   txt(s, 'actions nouvelles', { x: 10.2, y: 3.2, w: 2.48, h: 0.4, fontSize: 14, color: MUTED, align: 'center' });
   txt(s, '+' + pc(par.prime_marche, 1), { x: 10.2, y: 4.1, w: 2.48, h: 0.7, fontSize: 28, bold: true, color: BLUE, align: 'center' });
   txt(s, 'prime sur le cours de Disty', { x: 10.25, y: 4.75, w: 2.38, h: 0.6, fontSize: 14, color: MUTED, align: 'center' });
-  s.addNotes('[0:40] Pour la parité, le cours impose d’évaluer les deux sociétés à la même date et avec les mêmes méthodes. Nous avons donc aussi valorisé Disway par DCF : 441 dirhams par action. Dix-neuf actions Disty valent autant que dix actions Disway : la parité est de 10 pour 19. Disway émet 525 321 actions nouvelles, et les actionnaires de Disty gagnent 12,8 % par rapport au cours.'); }
+  s.addNotes('[0:40] Pour une parité équitable, les deux sociétés doivent être évaluées à la même date et avec la même méthode. Nous avons donc aussi valorisé Disway par DCF : 441 dirhams par action. Dix-neuf actions Disty valent autant que dix actions Disway : la parité est de 10 pour 19. Disway émet 525 321 actions nouvelles, et les actionnaires de Disty gagnent 12,8 % par rapport au cours.'); }
 
 // ===== ÉQUITÉ =====
 { const s = content({ kicker: 'Étape 4 · Contrôle d’équité', title: 'Une parité juste : Disty reçoit ce qu’elle apporte', step: 3, src: 'Poids de Disty dans l’ensemble combiné, selon chaque critère (comptes 2025, cours de novembre 2026, DCF du cabinet).' });
@@ -335,6 +334,17 @@ await divider('03', 'Opération & décision', 'Mode de paiement, parité, mise e
   txt(s, 'Une bonne cible ne fait pas une bonne opération : c’est le mode de paiement qui décide de la valeur créée.', { x: 0.9, y: 5.9, w: 11.55, h: 0.85, fontSize: 17, bold: true, color: WHITE, align: 'center', valign: 'middle' });
   txt(s, 'Prochaine étape : mandat du conseil de surveillance, puis approche du fondateur de Disty (déc. 2026). Point d’arrêt si la part de marché cumulée dépasse nettement 50 %.', { x: 0.7, y: 6.95, w: 11.3, h: 0.35, fontSize: 10.5, color: SOFT });
   s.addNotes('[0:45] Notre recommandation tient en quatre points. Un : fusionner Disty en actions, à 10 pour 19 : 50 millions de valeur créée et une dette limitée à 1,8 fois l’EBITDA. Deux : ne pas racheter en cash. Trois : continuer la croissance interne en Afrique, en complément. Quatre : poser trois conditions, le Conseil de la Concurrence, les constructeurs et le fondateur de Disty. Ce que nous retenons : une bonne cible ne fait pas une bonne opération, c’est le mode de paiement qui fait la différence. Merci, nous répondons à vos questions.'); }
+
+// ===== SOURCES =====
+{ const s = content({ kicker: 'Annexe', title: 'Sources' });
+  const cols = [['Sociétés', ['Disway : rapports financiers annuels 2023 et 2025, communiqués 2024-2026 (AMMC, Boursenews)', 'Disty Technologies : communiqués annuels 2023-2025 et S1 2026, prospectus d’IPO 2022, RFA 2024 (AMMC)', 'Bourse de Casablanca, Casabourse, Zonebourse : cours, actionnariat, BPA (novembre 2026)', 'Medias24, Le Matin, Infomédiaire, Challenge, Financial Afrik']],
+    ['Marché et paramètres', ['Le Seco (23/11/2026) : BDT 10 ans à 3,71 %', 'Attijari Global Research (2025) : prime de risque 6,7 %', 'Damodaran (janv. 2026) : bêta des distributeurs 0,64', 'Bank Al-Maghrib : taux débiteurs T3 2026, prévisions 2026', 'Multiples.vc, Roic.ai, Stockanalysis : multiples des distributeurs IT']],
+    ['Réglementation', ['Loi 104-12 modifiée par la loi 40-21 et décret 2-23-273 (Conseil de la Concurrence)', 'Loi 26-03 relative aux offres publiques (AMMC)', 'Hypothèses du cabinet (H) : business plan 2026-2030, synergies, prime de taille, calendrier, détaillées dans le rapport']]];
+  cols.forEach(([t, items], i) => { const x = 0.6 + i * 4.1; A_(i);
+    card(s, x, 1.95, 3.9, 4.75);
+    txt(s, t, { x: x + 0.3, y: 2.15, w: 3.3, h: 0.45, fontSize: 17, bold: true, color: i === 1 ? BLUE : (i === 2 ? RED : NAVY) });
+    txt(s, items.map((it, j) => ({ text: it, options: { bullet: true, breakLine: j < items.length - 1 } })), { x: x + 0.3, y: 2.7, w: 3.35, h: 3.85, fontSize: 12, color: INK, paraSpaceAfter: 7 }); });
+  s.addNotes('Diapositive de référence : à laisser affichée pendant les questions.'); }
 
 await pres.writeFile({ fileName: path.join(__dirname, '..', 'Presentation_Disway_Disty.pptx') });
 console.log('ok', N);
