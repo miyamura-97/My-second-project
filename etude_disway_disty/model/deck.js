@@ -37,8 +37,8 @@ function tracker(s, idx) {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x0 + i * (w + g), y: 0.36, w, h: 0.3, rectRadius: 0.15, fill: { color: on ? RED : '1A3566' }, line: { color: on ? RED : '1A3566' } });
     txt(s, t, { x: x0 + i * (w + g), y: 0.36, w, h: 0.3, fontSize: 9, bold: on, color: on ? WHITE : SOFT, align: 'center', valign: 'middle' }); });
 }
-function content({ kicker, title, step, src }) {
-  const s = (CUR = -1, wrap(pres.addSlide())); N++; s.background = { path: A('circuit.png') };
+function content({ kicker, title, step, src, bg }) {
+  const s = (CUR = -1, wrap(pres.addSlide())); N++; s.background = { path: A((bg || 'circuit') + '.png') };
   if (step !== undefined) tracker(s, step);
   s.addShape(pres.shapes.OVAL, { x: 0.6, y: 0.43, w: 0.16, h: 0.16, fill: { color: BLUE }, line: { color: BLUE } });
   s.addShape(pres.shapes.RECTANGLE, { x: 0.84, y: 0.43, w: 0.16, h: 0.16, fill: { color: RED }, line: { color: RED } });
@@ -49,14 +49,14 @@ function content({ kicker, title, step, src }) {
   txt(s, String(N).padStart(2, '0'), { x: 12.25, y: 7.0, w: 0.55, h: 0.3, fontSize: 10, bold: true, color: SOFT, align: 'right', valign: 'middle' });
   return s;
 }
-function dark() { const s = (CUR = -1, wrap(pres.addSlide())); N++; s.background = { path: A('circuit.png') }; return s; }
+function dark(bg) { const s = (CUR = -1, wrap(pres.addSlide())); N++; s.background = { path: A((bg || 'circuit') + '.png') }; return s; }
 function card(s, x, y, w, h, fill = WHITE) { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.1, fill: { color: fill }, line: { color: fill }, shadow: fill === WHITE ? SH() : undefined }); }
 async function badge(s, Comp, x, y, d, bg) { s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: bg }, line: { color: bg } }); s.addImage({ data: await icon(Comp), x: x + d * 0.25, y: y + d * 0.25, w: d * 0.5, h: d * 0.5 }); }
-async function divider(num, title, sub, Comp, notes) {
-  const s = dark();
+async function divider(num, title, sub, Comp, notes, bg, shapes) {
+  const s = dark(bg);
   A_(0); txt(s, num, { x: 0.9, y: 1.55, w: 4, h: 1.0, fontSize: 54, bold: true, color: BLUE });
   A_(1); txt(s, title.toUpperCase(), { x: 0.9, y: 2.55, w: 11.6, h: 2.9, fontSize: 88, bold: true, color: WHITE, valign: 'middle' });
-  CUR = -1; [[11.3, 2.3, 2.6, RED, 0], [12.6, 4.6, 2.0, BLUE, 1], [10.4, 5.4, 1.3, WHITE, 1]].forEach(([cx, cy, d, c, ol]) => s.addShape(pres.shapes.RECTANGLE, { x: cx - d / 2, y: cy - d / 2, w: d, h: d, rotate: 45, fill: ol ? { color: NAVY, transparency: 100 } : { color: c }, line: { color: c, width: 2.5 } }));
+  CUR = -1; if (shapes) [[11.3, 2.3, 2.6, RED, 0], [12.6, 4.6, 2.0, BLUE, 1], [10.4, 5.4, 1.3, WHITE, 1]].forEach(([cx, cy, d, c, ol]) => s.addShape(pres.shapes.RECTANGLE, { x: cx - d / 2, y: cy - d / 2, w: d, h: d, rotate: 45, fill: ol ? { color: NAVY, transparency: 100 } : { color: c }, line: { color: c, width: 2.5 } }));
   A_(2); [BLUE, RED, WHITE].forEach((c, i) => s.addShape(i === 1 ? pres.shapes.RECTANGLE : pres.shapes.OVAL, { x: 0.95 + i * 0.4, y: 5.75, w: 0.22, h: 0.22, fill: { color: c }, line: { color: c } }));
   CUR = -1; logo(s, true, 0.9, 6.75, 0.36);
   s.addNotes(notes);
@@ -92,7 +92,7 @@ const CH = { catAxisLabelColor: MUTED, valAxisLabelColor: MUTED, catAxisLabelFon
   s.addNotes('[0:20] Notre démarche suit les six étapes d’une opération de fusion-acquisition : planification stratégique, recherche de cibles, évaluation, structuration, approche et closing, puis intégration. Le bandeau en haut de chaque diapositive indique où nous en sommes.'); }
 
 // ===== 03 SYNTHÈSE =====
-{ const s = content({ kicker: 'Synthèse', title: 'La réponse en 30 secondes', src: 'Chiffres issus du rapport (parties 4 et 5).' });
+{ const s = content({ kicker: 'Synthèse', title: 'La réponse en 30 secondes', bg: 'bg_spot', src: 'Chiffres issus du rapport (parties 4 et 5).' });
   const k = [[FA.FaMagnifyingGlassDollar, f(dcf.par_action, 0) + ' DH', 'Valeur de Disty', 'cours : 350 DH', NAVY2], [FA.FaMoneyBillWave, f(cr['Numéraire 400 DH'].gain, 0) + ' MDH', 'Rachat en cash', 'détruit de la valeur', RED], [FA.FaArrowRightArrowLeft, '+' + f(cr['Échange (parité retenue)'].gain, 0) + ' MDH', 'Fusion en actions', 'crée de la valeur', BLUE], [FA.FaCodeMerge, '10 : 19', 'Parité d’échange', 'Disway : Disty', MID]];
   for (let i = 0; i < 4; i++) { const x = 0.6 + i * 3.08; A_(i);
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.0, w: 2.9, h: 1.6, rectRadius: 0.1, fill: { color: k[i][4] }, line: { color: k[i][4] } });
@@ -103,7 +103,7 @@ const CH = { catAxisLabelColor: MUTED, valAxisLabelColor: MUTED, catAxisLabelFon
     txt(s, k[i][3], { x: x + 0.15, y: 5.35, w: 2.6, h: 0.45, fontSize: 15, color: MUTED, align: 'center' }); }
   s.addNotes('[0:35] Voici la conclusion d’entrée, avant de la démontrer. Disty vaut 232 dirhams par action selon notre DCF, alors qu’elle cote 350. La racheter en cash détruirait 103 millions de valeur. La fusionner en actions en crée 50 millions, avec une parité de 10 actions Disway pour 19 actions Disty.'); }
 
-await divider('01', 'Analyse\nstratégique', '', FA.FaChessKnight, '[0:05] Première partie : l’analyse stratégique.');
+await divider('01', 'Analyse\nstratégique', '', FA.FaChessKnight, '', 'bg_diag', false);
 
 // ===== MAROC =====
 { const s = content({ kicker: 'Étape 1 · Planification stratégique', title: 'Disway grandit à l’international… mais recule au Maroc', step: 0, src: 'Sources : Disway, RFA 2025 ; Boursenews. International = CA consolidé − CA Disway Maroc (calcul du cabinet).' });
@@ -162,7 +162,7 @@ await divider('01', 'Analyse\nstratégique', '', FA.FaChessKnight, '[0:05] Premi
   s.addNotes('[0:30] Disty, c’est 638 millions de chiffre d’affaires et environ 70 salariés. Elle croît presque deux fois plus vite que Disway, et elle rentabilise mieux ses capitaux propres. Ses marques, Asus, Acer, Canon ou NVIDIA, complètent celles de Disway.'); }
 
 // ===== SYNERGIES =====
-{ const s = content({ kicker: 'Étape 2 · Synergies', title: 'Ensemble : ≈ 6,5 MDH de gains par an, soit 64 MDH de valeur', step: 1, src: 'Synergies : hypothèses prudentes (H), régime de croisière, avant impôt. Valeur actualisée au CMPC de 9,50 %, coûts d’intégration et libération de BFR compris.' });
+{ const s = content({ kicker: 'Étape 2 · Synergies', bg: 'bg_halo', title: 'Ensemble : ≈ 6,5 MDH de gains par an, soit 64 MDH de valeur', step: 1, src: 'Synergies : hypothèses prudentes (H), régime de croisière, avant impôt. Valeur actualisée au CMPC de 9,50 %, coûts d’intégration et libération de BFR compris.' });
   const r4 = syn.rows[4];
   const fam = [['Opérationnelles', 'achats + logistique', r4.achats + r4.logistique, '5B8DEF', FA.FaTruckFast], ['Organisationnelles', 'fonctions support', r4.structure, BLUE, FA.FaSitemap], ['Financières', 'coût du BFR', r4.financieres, MID, FA.FaPiggyBank], ['Commerciales', 'ventes Afrique − dyssynergies', r4.revenus + r4.dyssyn, RED, FA.FaStore]];
   const cx = 6.67, cy = 4.35, Rr = 2.05;
@@ -182,7 +182,7 @@ await divider('01', 'Analyse\nstratégique', '', FA.FaChessKnight, '[0:05] Premi
     txt(s, d, { x, y: y + 0.98, w: 3.7, h: 0.4, fontSize: 14, color: SOFT, align: al }); });
   s.addNotes('[0:40] La roue présente les quatre familles de synergies. Les plus importantes sont opérationnelles : de meilleures conditions d’achat et une logistique commune. Les synergies commerciales sont presque nulles, car nous avons intégré le risque que des constructeurs refusent de dépendre d’un seul distributeur. Au total, environ 6,5 millions par an, soit 64 millions de valeur actualisée. C’est volontairement prudent.'); }
 
-await divider('02', 'Évaluation\nde la cible', '', FA.FaCalculator, '[0:05] Deuxième partie : l’évaluation de Disty.');
+await divider('02', 'Évaluation\nde la cible', '', FA.FaCalculator, '', 'bg_mosaic', false);
 
 // ===== FOOTBALL FIELD =====
 { const s = content({ kicker: 'Étape 3 · Évaluation', title: 'Toutes les méthodes placent Disty sous son cours de bourse', step: 2, src: 'Ke 10,85 % (BDT 3,71 % + β 0,77 × prime 6,7 % + 2 % taille) ; CMPC 9,50 % ; g = 2 %. Multiples : panel de 6 distributeurs IT (médiane 9,4x).' });
@@ -224,10 +224,10 @@ await divider('02', 'Évaluation\nde la cible', '', FA.FaCalculator, '[0:05] Deu
   txt(s, 'fourchette 183 – 286 DH', { x: 8.9, y: 5.3, w: 3.73, h: 0.45, fontSize: 16, bold: true, color: BLUE, align: 'center' });
   s.addNotes('[0:40] Voici pourquoi le DCF est indispensable ici. En 2026, Disty dégage 32 millions de résultat, mais un free cash-flow quasi nul, car chaque dirham de croissance immobilise 42 centimes de BFR. En actualisant ces flux et la valeur terminale, on obtient 232 dirhams par action, dans une fourchette de 183 à 286 selon les scénarios.'); }
 
-await divider('03', 'Opération\n& décision', '', FA.FaHandshake, '[0:05] Troisième partie : l’opération et la décision.');
+await divider('03', 'Opération\n& décision', '', FA.FaHandshake, '', 'bg_waves', true);
 
 // ===== CASH VS ACTIONS =====
-{ const s = dark(); tracker(s, 3);
+{ const s = dark('bg_spot'); tracker(s, 3);
   [BLUE, RED, WHITE].forEach((c, i) => s.addShape(i === 1 ? pres.shapes.RECTANGLE : pres.shapes.OVAL, { x: 0.6 + i * 0.24, y: 0.43, w: 0.16, h: 0.16, fill: { color: c }, line: { color: c } }));
   txt(s, 'ÉTAPE 4 · MODE DE PAIEMENT', { x: 1.38, y: 0.34, w: 5.6, h: 0.34, fontSize: 11, bold: true, color: BLUE, charSpacing: 3, valign: 'middle' });
   txt(s, 'Payer en cash détruit de la valeur. Payer en actions en crée.', { x: 0.6, y: 0.76, w: 12.1, h: 0.85, fontSize: 29, bold: true, color: WHITE, valign: 'middle' });
@@ -245,7 +245,7 @@ await divider('03', 'Opération\n& décision', '', FA.FaHandshake, '[0:05] Trois
   s.addNotes('[0:50] C’est le cœur de l’étude. Une offre en cash devrait monter à 400 dirhams pour convaincre, alors que Disty ne vaut que 296 dirhams pour Disway, synergies comprises. Résultat : 103 millions de valeur détruits, et une dette à 4,2 fois l’EBITDA, au-delà du plafond. Le piège, c’est que le bénéfice par action augmente quand même de 20 %. En actions, la prime de Disty est payée avec des actions Disway, elles aussi valorisées avec une prime. On crée 50 millions de valeur et la dette reste à 1,8 fois l’EBITDA. La formule mixte, moitié cash moitié actions, détruit encore 17 millions.'); }
 
 // ===== PARITÉ =====
-{ const s = content({ kicker: 'Étape 4 · Parité d’échange', title: '10 actions Disway pour 19 actions Disty', step: 3, src: 'Cours « parité d’échange » : mêmes méthodes, même date. DCF : Disty 232,23 DH, Disway 441,37 DH → 0,5262 ≈ 10/19. Prime de fusion : 179,3 MDH. Rompus vendus sur le marché.' });
+{ const s = content({ kicker: 'Étape 4 · Parité d’échange', bg: 'bg_waves', title: '10 actions Disway pour 19 actions Disty', step: 3, src: 'Cours « parité d’échange » : mêmes méthodes, même date. DCF : Disty 232,23 DH, Disway 441,37 DH → 0,5262 ≈ 10/19. Prime de fusion : 179,3 MDH. Rompus vendus sur le marché.' });
   const sq = 0.55, g = 0.12;
   A_(0); for (let i = 0; i < 19; i++) s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.9 + (i % 5) * (sq + g), y: 2.1 + Math.floor(i / 5) * (sq + g), w: sq, h: sq, rectRadius: 0.06, fill: { color: RED }, line: { color: RED } });
   txt(s, '19 actions Disty', { x: 0.9, y: 4.85, w: 3.4, h: 0.5, fontSize: 20, bold: true, color: RED });
@@ -318,7 +318,7 @@ await divider('03', 'Opération\n& décision', '', FA.FaHandshake, '[0:05] Trois
   s.addNotes('[0:35] Nous avons comparé les quatre scénarios sur cinq critères pondérés, issus des objectifs du client. La fusion en actions l’emporte avec 3,75 sur 5 : c’est la seule option qui crée de la valeur, et la plus solide financièrement. La croissance interne arrive deuxième, sûre mais lente. Le cash arrive dernier.'); }
 
 // ===== 16 RECOMMANDATION =====
-{ const s = dark();
+{ const s = dark('bg_mosaic');
   logo(s, true, 0.7, 0.45, 0.4);
   txt(s, 'NOTRE RECOMMANDATION', { x: 0.7, y: 1.05, w: 8, h: 0.4, fontSize: 13, bold: true, color: BLUE, charSpacing: 3 });
   txt(s, 'Fusionner Disty en actions, à 10 pour 19, sous conditions', { x: 0.7, y: 1.4, w: 12, h: 0.8, fontSize: 31, bold: true, color: WHITE });
