@@ -198,7 +198,9 @@ R['financement_hors_syn'] = (W['rn25']+D['rn25'])/(W['shares']+n_new)*1e6/W['bpa
 ce_disway = (W['cp25']+W['nd25'])/W['ca25']
 R['interne'] = dict(ce_ratio_disway=ce_disway, besoin=ce_disway*D['ca25'],
                     annees_5pct=__import__('math').log((W['ca25']+D['ca25'])/W['ca25'])/__import__('math').log(1.05),
-                    annees_9pct=__import__('math').log((W['ca25']+D['ca25'])/W['ca25'])/__import__('math').log(1.09))
+                    annees_9pct=__import__('math').log((W['ca25']+D['ca25'])/W['ca25'])/__import__('math').log(1.09),
+                    g_moy=(W['ca25']/W['ca23'])**0.5-1, g_2025=W['ca25']/W['ca24']-1)
+R['interne']['annees_moy']=__import__('math').log((W['ca25']+D['ca25'])/W['ca25'])/__import__('math').log(1+R['interne']['g_moy'])
 R['parite']['criteres']['DCF (valeur intrinsèque)'] = (base['par_action'], W['dcf_pa'], base['par_action']/W['dcf_pa'])
 R['parite']['criteres']['Valeur de rendement'] = (R['vr']['par_action'], W['vr_pa'], R['vr']['par_action']/W['vr_pa'])
 R['parite']['criteres']['Multiples EV/EBITDA'] = (mult['médian']['pa'], W['mult_pa'], mult['médian']['pa']/W['mult_pa'])

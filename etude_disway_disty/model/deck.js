@@ -137,7 +137,7 @@ await divider(0);
   await calc(s, 'Dividendes : 44 DH × 1 885 762 actions = 83 MDH, pour un bénéfice de 85 MDH  →  83 / 85 = 98 %  ·  Dette maximale fixée avec le client : 2,5 × EBITDA'); }
 
 { const s = content(0, 'Croissance interne ou externe ?');
-  const cols = [['CROISSANCE INTERNE', NAVY, FA.FaSeedling, [['275 MDH', 'de capitaux à mobiliser'], ['3 à 5,5 ans', 'pour ajouter +638 MDH de CA']], 'Peu risquée, mais lente'], ['CROISSANCE EXTERNE', RED, FA.FaCodeMerge, [['Immédiat', '+638 MDH de CA dès le closing'], ['Synergies', 'achats, logistique, support']], 'Rapide, mais il faut payer le bon prix']];
+  const cols = [['CROISSANCE INTERNE', NAVY, FA.FaSeedling, [['275 MDH', 'de capitaux à mobiliser'], ['3 à 5 ans', 'pour ajouter +638 MDH de CA']], 'Peu risquée, mais lente'], ['CROISSANCE EXTERNE', RED, FA.FaCodeMerge, [['Immédiat', '+638 MDH de CA dès le closing'], ['Synergies', 'achats, logistique, support']], 'Rapide, mais il faut payer le bon prix']];
   for (let i = 0; i < 2; i++) { const x = 0.5 + i * 6.25, c = cols[i]; A_(i);
     card(s, x, 1.95, 6.05, 3.45);
     rect(s, x, 1.95, 6.05, 0.75, c[1]);
@@ -146,7 +146,7 @@ await divider(0);
     c[3].forEach(([b, l], j) => { txt(s, b, { x: x + 0.4 + j * 2.85, y: 2.95, w: 2.7, h: 0.8, fontSize: 32, bold: true, color: c[1] }); txt(s, l, { x: x + 0.4 + j * 2.85, y: 3.75, w: 2.6, h: 0.7, fontSize: 14, color: GREY }); });
     txt(s, c[4], { x: x + 0.4, y: 4.7, w: 5.3, h: 0.45, fontSize: 15, bold: true }); }
   await why(s, 'La croissance interne seule est trop lente pour relancer le Maroc : nous étudions donc une cible.');
-  await calc(s, '(685,9 + 208,6) / 2 076 = 0,43 DH bloqués par dirham de ventes × 638 MDH = 275 MDH  ·  2 076 → 2 714 MDH : 3,1 ans au rythme de 2025 (+9 %), 5,5 ans à 5 % (≈ moyenne 2023-2025 : +5,4 % par an)'); }
+  await calc(s, '(685,9 + 208,6) / 2 076 = 0,43 DH bloqués par dirham de ventes × 638 MDH = 275 MDH  ·  2 076 → 2 714 MDH : 3,1 ans au rythme de 2025 (+9 %), 5,1 ans au rythme moyen 2023-2025 (+5,4 % par an)'); }
 
 // ============ 02 RECHERCHE ET ANALYSE DES CIBLES ============
 await divider(1);
