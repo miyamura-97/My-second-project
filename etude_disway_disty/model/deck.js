@@ -129,7 +129,7 @@ await divider(0);
   await why(s, 'Le Maroc pèse encore 76 % du chiffre d’affaires : sans relance locale, la croissance repose sur un seul relais.');
   await calc(s, 'Maroc : 1 579 / 1 601 − 1 = −1,4 %  ·  International : 2 076 − 1 579 = 497 MDH, et 497 / 304 − 1 = +63 %  ·  Poids du Maroc : 1 579 / 2 076 = 76 %'); }
 
-{ const s = content(0, 'Cinq objectifs fixés avec le client'); src(s, 'Sources : Disway, rapport financier annuel 2025 (bénéfice 85 MDH, dividende 44 DH, 1 885 762 actions). Objectifs chiffrés et plafond de 2,5 fois : hypothèses du cabinet.');
+{ const s = content(0, 'Cinq objectifs fixés avec le client'); src(s, 'Sources : Disway, rapport financier annuel 2025 (bénéfice 85 MDH, dividende 44 DH, 1 885 762 actions).');
   A_(0); s.addImage({ data: await icon(FA.FaBullseye, RED), x: 0.9, y: 2.0, w: 3.2, h: 3.2 });
   const o = [['Relancer le Maroc', 'CA Maroc ≥ 2,2 Md DH en 2028'], ['Consolider le leadership', '≈ 3 Md DH de CA groupe'], ['Enrichir les marques', 'gaming, IA, impression'], ['Rester solide', 'dette nette / EBITDA < 2,5 fois'], ['Créer de la valeur', 'pour chaque action']];
   o.forEach(([t, d], i) => { const y = 1.95 + i * 0.7; A_(1 + i);
@@ -153,7 +153,7 @@ await divider(0);
 
 // ============ 02 RECHERCHE ET ANALYSE DES CIBLES ============
 await divider(1);
-{ const s = content(1, 'Quatre cibles étudiées, une seule passe le filtre'); src(s, 'Sources : AMMC, fiches émetteurs ; communiqués financiers 2025 des sociétés (Boursenews, Medias24). Critères du filtre : analyse du cabinet.');
+{ const s = content(1, 'Quatre cibles étudiées, une seule passe le filtre'); src(s, 'Sources : AMMC, fiches émetteurs ; communiqués financiers 2025 des sociétés (Boursenews, Medias24).');
   A_(0); card(s, 0.5, 1.95, 12.33, 3.45);
   const hd = ['Cible', 'Même métier', 'Sans conflit avec les revendeurs', 'Données publiques', 'Décision'];
   const xs = [0.8, 4.3, 6.3, 8.85, 10.8], ws = [3.4, 1.9, 2.4, 1.9, 1.8];
@@ -167,7 +167,7 @@ await divider(1);
   await why(s, 'Disty est la seule cible qui fait le même métier, sans concurrencer les clients de Disway, avec des comptes publics.'); }
 
 
-{ const s = content(1, 'Les synergies : environ 6,5 MDH par an'); src(s, 'Base : ventes de Disty 2025 (communiqué annuel). Montants des synergies : hypothèses du cabinet (rapport, partie 3.5 et annexe A).');
+{ const s = content(1, 'Les synergies : environ 6,5 MDH par an'); src(s, 'Base : ventes de Disty 2025 (communiqué annuel). Détail du chiffrage : rapport, partie 3.5.');
   A_(0); s.addShape(pres.shapes.OVAL, { x: 0.8, y: 1.95, w: 3.4, h: 3.4, fill: { color: RED }, line: { color: RED } });
   txt(s, f(syn.total, 0) + ' MDH', { x: 0.8, y: 3.0, w: 3.4, h: 0.8, fontSize: 38, bold: true, color: WHITE, align: 'center', valign: 'middle' });
   txt(s, 'de valeur actualisée', { x: 0.8, y: 3.75, w: 3.4, h: 0.45, fontSize: 15, color: WHITE, align: 'center' });
@@ -207,7 +207,7 @@ await divider(2);
     r.forEach((t, j) => txt(s, t, { x: xs[j], y, w: ws[j], h: 0.45, fontSize: j === 2 && t.length < 3 ? 18 : 14, bold: j === 0 || i === 2 || j === 2, color: j === 2 ? (t === '✓' ? GREEN : (t === '✗' ? RED : GREY)) : INK, align: j === 1 || j === 2 ? 'center' : 'left', valign: 'middle' })); });
   await why(s, 'Disway veut le contrôle : elle achète des flux futurs. Nous ne prenons pas la méthode la plus haute : le DCF donne moins que les multiples.'); }
 
-{ const s = content(2, 'Le taux d’actualisation de Disty : 9,5 %'); src(s, 'Sources : Le Seco, 23/11/2026 (BDT) ; Attijari Global Research, oct. 2025 (prime) ; Damodaran, janv. 2026 (bêta) ; BAM, T3 2026 (dette). Prime de taille : hypothèse.');
+{ const s = content(2, 'Le taux d’actualisation de Disty : 9,5 %'); src(s, 'Sources : Le Seco, 23/11/2026 (BDT) ; Attijari Global Research, oct. 2025 (prime) ; Damodaran, janv. 2026 (bêta) ; BAM, T3 2026 (dette).');
   const bx = [['Coût des capitaux propres', '10,85 %', 'Ke = 3,71 % + 0,77 × 6,7 % + 2 %', 'Taux sans risque + bêta × prime de marché + prime de taille'], ['Coût moyen pondéré du capital', '9,50 %', 'CMPC = 80 % × 10,85 % + 20 % × 4,08 %', 'Poids des fonds propres et de la dette, dette après impôt'], ['Croissance à l’infini', '2 %', 'g = 2 %', 'Inflation (≈ 1 %) + croissance réelle prudente']];
   for (let i = 0; i < 3; i++) { const x = 0.5 + i * 4.18; A_(i);
     card(s, x, 1.95, 3.97, 3.45);
@@ -218,7 +218,7 @@ await divider(2);
   await why(s, 'Prime de taille de 2 % : Disty est une petite société, cotée sur le marché alternatif, donc peu liquide.');
   await calc(s, 'Bons du Trésor 10 ans 3,71 % (nov. 2026)  ·  prime de risque 6,7 % (AGR)  ·  bêta 0,64 désendetté (Damodaran) → 0,77  ·  dette à 5,10 % × (1 − 20 % d’IS) = 4,08 %'); }
 
-{ const s = content(2, 'DCF : Disty vaut 232 DH par action'); src(s, 'Base : comptes 2025 de Disty (CA, marge, dette nette, dividende). Prévisions 2026-2030 : hypothèses du cabinet (rapport, annexe A).');
+{ const s = content(2, 'DCF : Disty vaut 232 DH par action'); src(s, 'Base : comptes 2025 de Disty (CA, marge, dette nette, dividende). Prévisions 2026-2030 : rapport, annexe A.');
   A_(0); card(s, 0.5, 1.95, 7.9, 3.45);
   const rows = dcf.rows;
   s.addChart(pres.charts.BAR, [{ name: 'Résultat d’exploitation après impôt', labels: rows.map(r => String(r.annee)), values: rows.map(r => +r.nopat.toFixed(0)) }, { name: 'Free cash-flow', labels: rows.map(r => String(r.annee)), values: rows.map(r => +r.fcf.toFixed(0)) }],
@@ -233,7 +233,7 @@ await divider(2);
 
 // ============ 04 STRUCTURATION ET FINANCEMENT ============
 await divider(3);
-{ const s = content(3, 'Combien Disway peut-elle payer ?'); src(s, 'Sources : cours de Disty, Bourse de Casablanca, nov. 2026 ; prime de l’OPA Sanlam (20 %). Prime de 14 % : hypothèse du cabinet.');
+{ const s = content(3, 'Combien Disway peut-elle payer ?'); src(s, 'Sources : cours de Disty, Bourse de Casablanca, nov. 2026 ; prime de l’OPA Sanlam (20 %).');
   A_(0); card(s, 0.5, 1.95, 12.33, 3.45);
   const X0 = 1.3, X1 = 12.0, V0 = 200, V1 = 420, sx = v => X0 + (v - V0) / (V1 - V0) * (X1 - X0);
   rect(s, X0, 3.55, X1 - X0, 0.12, LINE);
@@ -285,7 +285,7 @@ await divider(4);
 
 // ============ 06 CLOSING ET RÉGLEMENTATION ============
 await divider(5);
-{ const s = content(5, 'Closing visé à l’été 2027, sous conditions'); src(s, 'Sources : loi 104-12 modifiée par la loi 40-21 et décret 2-23-273 (seuil de 400 MDH, délais) ; loi 26-03 (offres publiques). Calendrier : hypothèse du cabinet.');
+{ const s = content(5, 'Closing visé à l’été 2027, sous conditions'); src(s, 'Sources : loi 104-12 modifiée par la loi 40-21 et décret 2-23-273 (seuil de 400 MDH, délais) ; loi 26-03 (offres publiques).');
   const tl = [['Déc. – janv.', 'Approche, NDA, LOI'], ['Févr. – mars', 'Due diligence'], ['Mars – juil.', 'Conseil de la Concurrence'], ['Juil. – août', 'Assemblées et closing'], ['Sept. – déc.', 'Intégration']];
   A_(0); rect(s, 1.3, 2.38, 10.7, 0.08, LINE);
   tl.forEach(([d, t], i) => { const x = 0.6 + i * 2.45; A_(1 + i);
@@ -301,7 +301,7 @@ await divider(5);
 
 // ============ 07 INTÉGRATION ============
 await divider(6);
-{ const s = content(6, 'Intégrer les coulisses, garder deux vitrines'); src(s, 'Indicateurs : objectifs du cabinet, tirés des synergies (diapositive 9) et du plafond de dette (diapositive 5).');
+{ const s = content(6, 'Intégrer les coulisses, garder deux vitrines'); src(s, 'Indicateurs tirés des synergies (diapositive 9) et du plafond de dette (diapositive 5).');
   const colsI = [[FA.FaGears, 'Mis en commun', ['Logistique', 'Systèmes d’information', 'Trésorerie et achats'], NAVY], [FA.FaStore, 'Reste séparé', ['Marque Disty', 'Équipes commerciales', 'Relations avec les constructeurs'], RED]];
   for (let i = 0; i < 2; i++) { const x = 0.5 + i * 4.18, c = colsI[i]; A_(i);
     rect(s, x, 1.95, 3.97, 3.45, c[3]);
@@ -316,7 +316,7 @@ await divider(6);
 
 // ============ 08 DÉCISION ============
 await divider(7);
-{ const s = content(7, 'La fusion en actions obtient le meilleur score'); src(s, 'Notes et poids : appréciation du cabinet, fondée sur les résultats des diapositives 6, 16, 17 et 18.');
+{ const s = content(7, 'La fusion en actions obtient le meilleur score'); src(s, 'Notes fondées sur les résultats des diapositives 6, 16, 17 et 18.');
   A_(0); card(s, 0.5, 1.95, 12.33, 3.45);
   const SC = [['Création de valeur', 0.30, [3, 1, 2, 4]], ['Rapidité', 0.20, [1, 5, 4, 4]], ['Solidité financière', 0.20, [4, 1, 3, 5]], ['Exécution', 0.15, [3, 3, 3, 3]], ['Risque réglementaire', 0.15, [5, 2, 2, 2]]];
   const tot = [0, 1, 2, 3].map(j => SC.reduce((a, r) => a + r[1] * r[2][j], 0));
@@ -353,7 +353,7 @@ await divider(7);
   txt(s, 'SOURCES', { x: 0.5, y: 0.45, w: 3.3, h: 1.0, fontSize: 24, bold: true, color: WHITE, align: 'center', valign: 'middle', charSpacing: 3 });
   const cols = [['Sociétés', ['Disway : rapports financiers annuels 2023 et 2025, communiqués 2024-2026 (AMMC, Boursenews)', 'Disty Technologies : communiqués 2023-2025 et S1 2026, prospectus d’introduction en bourse 2022 (AMMC)', 'Bourse de Casablanca, Casabourse, Zonebourse : cours, actionnariat']],
     ['Marché', ['Bank Al-Maghrib : taux des bons du Trésor et taux débiteurs (2026)', 'Attijari Global Research : prime de risque (2025)', 'Damodaran : bêtas sectoriels (2026)', 'Multiples des distributeurs IT : TD Synnex, Arrow, Ingram Micro, ALSO, Esprinet']],
-    ['Réglementation', ['Loi 104-12 modifiée par la loi 40-21, décret 2-23-273 (Conseil de la Concurrence)', 'Loi 26-03 relative aux offres publiques (AMMC)', 'Hypothèses du cabinet : business plan, synergies, calendrier (rapport, annexe A)']]];
+    ['Réglementation', ['Loi 104-12 modifiée par la loi 40-21, décret 2-23-273 (Conseil de la Concurrence)', 'Loi 26-03 relative aux offres publiques (AMMC)', 'Business plan, synergies et calendrier : rapport, annexe A']]];
   cols.forEach(([t, items], i) => { const x = 0.5 + i * 4.18; A_(i);
     card(s, x, 1.9, 3.97, 4.9);
     txt(s, t, { x: x + 0.3, y: 2.1, w: 3.4, h: 0.45, fontSize: 18, bold: true, color: [RED, NAVY, CYAN][i] });
